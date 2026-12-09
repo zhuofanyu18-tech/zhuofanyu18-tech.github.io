@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects.js';
+import { profile } from '../../data/profile.js';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = project;
+const related = projects.filter((entry) => entry.slug !== project.slug);
+const hasGroups = Array.isArray(project.demoGroups) && project.demoGroups.length > 0;
+---
+<Base title={`${project.title}｜${profile.name}`} description={project.summary} activeNav="projects">
+  <section class="page-hero">
+    <div class="shell">
+      <a class="back-crumb" href="/#projects">← 返回个人主页 · 核心机器人系统</a>
+
+      <div class="detail-header-grid">
+        <div>
+          <div class="tag-row">
+            <span class="pill pill-amber">{project.code} · CASE STUDY</span>
+            <span class="pill pill-accent">{project.role}</span>
+            <span class="pill pill-emerald">{project.status}</span>
+          </div>
+          <h1 class="detail-title">{project.title}</h1>
+          <p class="detail-subtitle">{project.enTitle}</p>
+          <p class="detail-lead">{project.summary}</p>
+        </div>
+
+        <aside class="card tech-frame detail-meta-card" aria-label="系统规格元数据">
+          <div class="spec-header" style="margin-bottom:0.2rem;">
+            <span>SYSTEM SPEC // {project.code}</span>
+            <span>{project.period}</span>
+          </div>
+          <dl>
+            <div class="detail-meta-row"><dt>ROLE</dt><dd>{project.role}</dd></div>
+            <div class="detail-meta-row"><dt>PLATFORM</dt><dd>{project.platform}</dd></div>
+            <div class="detail-meta-row"><dt>OUTCOME</dt><dd>{project.result}</dd></div>
+          </dl>
+          {project.repos && project.repos.length > 0 && (
+            <div class="tag-row" style="margin-top:0.35rem;">
+              {project.repos.map((r) => (
+                <a class="evidence-chip" href={r.url} target="_blank" rel="noopener noreferrer">
+                  <span>{r.label} ↗</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </aside>
+      </div>
+
+      <div class="pipeline" style="margin-top:1.35rem;" aria-label="系统数据流">
+        <span class="pipeline-label">SYSTEM FLOW</span>
+        {project.pipeline.map((step, i) => (
+          <>
+            <span class="pipeline-node"><i>0{i + 1}</i>{step}</span>
+            {i < project.pipeline.length - 1 && <span class="pipeline-arrow" aria-hidden="true">→</span>}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="demo">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">EVIDENCE // VIDEO DEMONSTRATIONS</p>
+          <h2>{project.demoHeading}</h2>
+        </div>
+        <div class="tag-row">
+          {project.stack.map((tech) => <span class="pill">{tech}</span>)}
+        </div>
+      </div>
+
+      {hasGroups ? (
+        <div class="demo-groups-stack">
+          {project.demoGroups.map((group) => (
+            <div class="demo-group-block">
+              <div class="demo-group-head">
+                <p class="sub-heading" style="margin-bottom:0.2rem;">{group.kicker}</p>
+                <p class="demo-group-desc">{group.description}</p>
+              </div>
+              <div class:list={[group.items.length > 1 ? 'two-col' : '']}>
+                {group.items.map((demo) => (
+                  <figure class="card video-card">
+                    <div class="video-head">
+                      <h3>{demo.title}</h3>
+                      <span class="pill pill-accent">{demo.badge || 'MP4 DEMO'}</span>
+                    </div>
+                    <video controls playsinline preload="none" poster={demo.poster} aria-label={demo.title}>
+                      <source src={demo.file} type="video/mp4" />
+                    </video>
+                    <figcaption>
+                      <span>{demo.caption}</span>
+                      <a class="inline-link" href={demo.file} target="_blank">原视频 ↗</a>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class:list={[project.demos.length > 1 ? 'two-col' : '']}>
+          {project.demos.map((demo) => (
+            <figure class="card video-card">
+              <div class="video-head">
+                <h3>{demo.title}</h3>
+                <span class="pill pill-accent">MP4 DEMO</span>
+              </div>
+              <video controls playsinline preload="none" poster={demo.poster} aria-label={demo.title}>
+                <source src={demo.file} type="video/mp4" />
+              </video>
+              <figcaption>
+                <span>{demo.caption}</span>
+                <a class="inline-link" href={demo.file} target="_blank">打开原视频 ↗</a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="prose-body">
+        <Content />
+      </div>
+
+      <div class="hero-actions" style="margin-top:2.2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+        <a class="btn btn-primary" href="/research/tactile-recovery/">查看在研论文：SYS-01 触觉预测 ACT 恢复 ↗</a>
+        {related.map((item) => (
+          <a class="btn btn-secondary" href={`/projects/${item.slug}/`}>
+            {item.code} · {item.title} ↗
+          </a>
+        ))}
+        <a class="btn btn-ghost" href="/#projects">← 返回项目列表</a>
+      </div>
+    </div>
+  </section>
+</Base>

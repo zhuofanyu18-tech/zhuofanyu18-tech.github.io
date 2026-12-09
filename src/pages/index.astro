@@ -1,0 +1,1070 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile.js';
+import { projects } from '../data/projects.js';
+
+const paper = profile.featuredPaper;
+---
+<Base title={profile.title} description={profile.description} activeNav="home">
+  <!-- Floating Right-Edge PCB Section Rail (Desktop >= 1340px) -->
+  <aside class="pcb-rail" aria-label="页面区块快速导航">
+    <a href="#top" data-rail-section="top" class="active"><span class="rail-label">00 概览</span><span class="rail-dot"></span></a>
+    <a href="#about" data-rail-section="about"><span class="rail-label">01 关于</span><span class="rail-dot"></span></a>
+    <a href="#research" data-rail-section="research"><span class="rail-label">02 论文</span><span class="rail-dot"></span></a>
+    <a href="#projects" data-rail-section="projects"><span class="rail-label">03 系统</span><span class="rail-dot"></span></a>
+    <a href="#supporting" data-rail-section="supporting"><span class="rail-label">04 拓展</span><span class="rail-dot"></span></a>
+    <a href="#capabilities" data-rail-section="capabilities"><span class="rail-label">05 矩阵</span><span class="rail-dot"></span></a>
+    <a href="#education" data-rail-section="education"><span class="rail-label">06 荣誉</span><span class="rail-dot"></span></a>
+    <a href="#contact" data-rail-section="contact"><span class="rail-label">07 联系</span><span class="rail-dot"></span></a>
+  </aside>
+
+  <!-- SEC.00 · HERO STAGE -->
+  <section class="hero" id="top" data-spy="top" aria-labelledby="hero-title">
+    <canvas class="hero-canvas" id="hero-kinematics-canvas" aria-hidden="true"></canvas>
+
+    <div class="shell">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>{profile.statusBadge}</span>
+          </div>
+          <p class="hero-eyebrow">{profile.eyebrow}</p>
+          <h1 id="hero-title" class="hero-title">
+            {profile.name}
+            <span class="en-name">{profile.enName} · {profile.affiliation}</span>
+          </h1>
+          <p class="hero-headline">{profile.headline}</p>
+          <p class="hero-lead">{profile.subheadline}</p>
+
+          <div class="tag-row hero-tags">
+            {profile.tags.map((tag) => <span class="pill pill-accent">{tag}</span>)}
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href={paper.href}>
+              <span>进入在研论文专题页</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-secondary" href={profile.cvUrl} target="_blank" rel="noopener noreferrer">
+              <span>下载个人简历 PDF</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn btn-ghost" href="#projects">
+              <span>浏览机器人系统</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <!-- Profile Photo + Engineering Spec Sheet -->
+          <div class="card tech-frame profile-stage">
+            <div class="portrait-box">
+              <img
+                src={profile.photo}
+                alt={`${profile.name}个人生活照`}
+                width="480"
+                height="492"
+                fetchpriority="high"
+                data-lightbox
+              />
+              <span class="portrait-tag">
+                <span>FIG.00</span>
+                <span>JNU · 无锡</span>
+              </span>
+            </div>
+            <div class="spec-sheet">
+              <div class="spec-header">
+                <span>SPEC SHEET // Z.YU</span>
+                <span>REV.2026</span>
+              </div>
+              <dl class="spec-list">
+                {profile.specSheet.map((row) => (
+                  <div class="spec-row">
+                    <dt>{row.key}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
+          <!-- Interactive 8x8 Tactile Array + Real-Time Contact Prediction Oscilloscope -->
+          <div class="card tactile-telemetry" data-tactile-sim>
+            <div class="telemetry-top">
+              <span class="telemetry-title">TACTILE TELEMETRY · 8×8 接触偏离实时仿真 (SYS-01)</span>
+              <div class="telemetry-modes" role="group" aria-label="切换触觉监测仿真状态">
+                <button type="button" data-tactile-mode="normal" aria-pressed="true">正常持物</button>
+                <button type="button" data-tactile-mode="empty" aria-pressed="false">抓空异常</button>
+                <button type="button" data-tactile-mode="drop" aria-pressed="false">搬运掉落</button>
+              </div>
+            </div>
+            <div class="telemetry-body">
+              <div class="tactile-matrix" id="hero-tactile-matrix" aria-label="8乘8触觉热图阵列"></div>
+              <div class="telemetry-readout">
+                <div class="telemetry-status" id="tactile-status">● NOMINAL · 接触符合正常预期</div>
+                <div class="sparkline-box" aria-label="预测接触概率与实测接触强度实时曲线">
+                  <canvas id="tactile-sparkline" width="260" height="52"></canvas>
+                </div>
+                <div class="sparkline-legend">
+                  <span class="legend-group">
+                    <span class="legend-dot"><i style="background:#60a5fa;"></i>P̂ <strong id="val-pred" style="color:var(--ink);">0.94</strong></span>
+                    <span class="legend-dot"><i style="background:#34d399;"></i>F <strong id="val-obs" style="color:var(--ink);">0.89</strong></span>
+                  </span>
+                  <span>Δ = <strong id="val-div" style="color:var(--accent);">0.05</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Metric Strip -->
+      <div class="kpi-strip" aria-label="保研核心学术与工程指标">
+        {profile.kpis.map((kpi) => (
+          <div class="card card-interactive kpi-card">
+            <div class="kpi-value">{kpi.value}</div>
+            <div class="kpi-label">{kpi.label}</div>
+            <div class="kpi-detail">{kpi.detail}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC.01 · ABOUT & RESEARCH QUESTIONS -->
+  <section class="section" id="about" data-spy="about" aria-labelledby="about-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">SEC. 01 // ABOUT & RESEARCH QUESTIONS</p>
+          <h2 id="about-title">关于我与研究问题</h2>
+        </div>
+        <p class="section-sub">从跨专业夯实数理与底层硬件起步，沿着真机系统痛点走向视觉触觉模仿学习。</p>
+      </div>
+
+      <div class="card about-prose-wide reveal">
+        <div>
+          <h3>个人定位 · 兼备科研深度与真机落地能力</h3>
+          <p>{profile.about.summary}</p>
+        </div>
+        <div>
+          <h3>研究演进 · 从底层电控走向视觉触觉学习</h3>
+          <p>{profile.about.motivation}</p>
+        </div>
+      </div>
+
+      <div class="card tech-frame roadmap-panel reveal">
+        <div class="roadmap-header">
+          <div>
+            <h3>工程实践与科研演进时间线（2024.06 – 至今）</h3>
+            <p style="font-size:0.83rem;color:var(--muted);margin-top:0.15rem;">
+              按时间顺序完整呈现从 STM32 底盘 → ROS/ROS 2 仿真（省赛第一到 AIC 国一）→ 国家级大创全栈真机 → 视觉触觉 ACT 独立论文的技术跃迁。
+            </p>
+          </div>
+          <span class="mono pill pill-amber">T01 → T08 · CHRONOLOGICAL</span>
+        </div>
+
+        <div class="roadmap-grid">
+          {profile.about.trajectory.map((item) => (
+            <article class:list={[
+              'roadmap-item',
+              item.highlight === 'research' ? 'is-research' : item.highlight === 'gold' ? 'is-gold' : '',
+            ]}>
+              <div class="roadmap-top">
+                <span class="roadmap-period">{item.step} · {item.period}</span>
+                <span class="pill">{item.stage}</span>
+              </div>
+              <div class="roadmap-title">
+                <span>{item.title}</span>
+                {item.refCode && item.refHref && (
+                  <a class="inline-link" href={item.refHref}>{item.refCode} ↗</a>
+                )}
+              </div>
+              <p class="roadmap-work">{item.work}</p>
+              {item.awards && item.awards.length > 0 && (
+                <div class="roadmap-awards">
+                  {item.awards.map((aw) => (
+                    <span class:list={['roadmap-award-tag', aw.style || '']}>{aw.text}</span>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC.02 · FEATURED RESEARCH PAPER (SYS-01) -->
+  <section class="section" id="research" data-spy="research" aria-labelledby="research-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">SEC. 02 // FEATURED RESEARCH · {paper.code}</p>
+          <h2 id="research-title">在研论文（独立科研主项）</h2>
+        </div>
+        <a class="btn btn-secondary" href={paper.href}>完整论文专题页（含 9 图 + 4 段视频）↗</a>
+      </div>
+
+      <article class="card tech-frame featured-paper reveal">
+        <div class="paper-grid">
+          <!-- Interactive Paper Media Stage -->
+          <div class="paper-media-box" data-tab-viewer>
+            <div class="media-tabs">
+              <span class="media-tab-title">{paper.code} · EVIDENCE VIEWER</span>
+              <div class="tab-group" role="group" aria-label="切换在研论文展示视图">
+                <button type="button" data-tab="overview" aria-pressed="true">系统总览</button>
+                <button type="button" data-tab="hardware" aria-pressed="false">真机工作台</button>
+                <button type="button" data-tab="realui" aria-pressed="false">双相机界面</button>
+                <button type="button" data-tab="simvideo" aria-pressed="false">掉落恢复视频</button>
+              </div>
+            </div>
+
+            <div data-tab-panel="overview">
+              <div class="paper-stage-panel">
+                <img
+                  src="/media/research/01-system-overview-tactile.png"
+                  alt="视觉触觉 ACT 异常检测、规则恢复与重训系统总览图"
+                  loading="lazy"
+                  data-lightbox
+                />
+              </div>
+              <p class="paper-stage-caption">系统闭环总览：持物搬运、触觉报警与松爪保持关键帧，并列显示 8×8 热图与预测/实测曲线（点击放大）。</p>
+            </div>
+
+            <div data-tab-panel="hardware" hidden>
+              <div class="paper-stage-panel">
+                <img
+                  src="/media/research/05-real-workbench.png"
+                  alt="VX300s 真机工作台、桌边 D455、腕部 C922 与 12x32 触觉阵列热图"
+                  loading="lazy"
+                  data-lightbox
+                />
+              </div>
+              <p class="paper-stage-caption">真机验证平台：VX300s 机械臂 + 双相机 Tag 定位 + 12×32 实体触觉阵列（已完成规则抓放与触觉响应验证）。</p>
+            </div>
+
+            <div data-tab-panel="realui" hidden>
+              <div class="paper-stage-panel dark-stage">
+                <img
+                  src="/media/research/real-ui.webp"
+                  alt="双相机抓取工作台实时操作界面，显示 D455 全局视角、C922 腕部视角与 ROS 2 MoveIt 2 状态"
+                  loading="lazy"
+                  data-lightbox
+                />
+              </div>
+              <p class="paper-stage-caption">自研双相机抓取工作台界面：实时接入 D455 全局视角、C922 腕部近景、AprilTag 标定与 ROS 2 / MoveIt 2 状态回执。</p>
+            </div>
+
+            <div data-tab-panel="simvideo" hidden>
+              <div class="paper-stage-panel dark-stage">
+                <video controls playsinline preload="none" poster="/media/act-recovery.webp">
+                  <source src="/media/research/demo-01-drop-recovery.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <p class="paper-stage-caption">仿真闭环演示：4.62 秒实测失去接触，4.78 秒触觉预测报警并触发规则恢复采集。</p>
+            </div>
+          </div>
+
+          <!-- Paper Copy & Quantitative Highlights -->
+          <div class="paper-copy">
+            <div class="tag-row">
+              <span class="pill pill-amber">{paper.code}</span>
+              <span class="pill pill-emerald">{paper.badge}</span>
+              <span class="pill">{paper.period}</span>
+            </div>
+
+            <h3 class="paper-title">{paper.title}</h3>
+            <p class="paper-en">{paper.enTitle}</p>
+            <p class="paper-hook">{paper.hook}</p>
+            <p>{paper.summary}</p>
+
+            <div class="paper-metrics">
+              {paper.metrics.map((m) => (
+                <div class="metric-box">
+                  <strong>{m.value}</strong>
+                  <span>{m.label}</span>
+                  <small>{m.note}</small>
+                </div>
+              ))}
+            </div>
+
+            <div class="tag-row">
+              {paper.stack.map((tech) => <span class="pill">{tech}</span>)}
+            </div>
+
+            <div class="system-actions">
+              <a class="btn btn-primary" href={paper.href}>进入论文专题页（方法 / 实验 / 对比剧场）↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline" aria-label="系统闭环流水线">
+          <span class="pipeline-label">SYSTEM PIPELINE</span>
+          {paper.pipeline.map((step, i) => (
+            <>
+              <span class="pipeline-node"><i>0{i + 1}</i>{step}</span>
+              {i < paper.pipeline.length - 1 && <span class="pipeline-arrow" aria-hidden="true">→</span>}
+            </>
+          ))}
+        </div>
+      </article>
+
+      <div class="research-pillars-wrap">
+        <p class="sub-heading" style="margin-bottom:0.75rem;">CORE RESEARCH PILLARS // 论文三大核心科学问题</p>
+        <div class="rq-grid">
+          {profile.researchQuestions.map((rq, idx) => (
+            <article class:list={['card card-interactive rq-card reveal', idx === 1 ? 'reveal-delay-1' : idx === 2 ? 'reveal-delay-2' : '']}>
+              <div class="rq-top">
+                <span class="rq-index">{rq.index}</span>
+                <span class="rq-en">{rq.en}</span>
+              </div>
+              <h3>{rq.title}</h3>
+              <p>{rq.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC.03 · SELECTED ROBOTICS ENGINEERING SYSTEMS -->
+  <section class="section" id="projects" data-spy="projects" aria-labelledby="projects-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">SEC. 03 // SELECTED ROBOTICS SYSTEMS</p>
+          <h2 id="projects-title">核心机器人工程系统</h2>
+        </div>
+        <p class="section-sub">覆盖从底层 PCB/ESP32 固件、ROS 2 / MoveIt 2 真机联调到大模型任务编排的完整闭环案例。</p>
+      </div>
+
+      <div class="systems-grid">
+        {projects.map((project, idx) => (
+          <article class:list={['card card-interactive system-card reveal', idx === 1 ? 'reveal-delay-1' : '']}>
+            <div class="system-media" data-tab-viewer>
+              {project.slug === 'pepper-robot' ? (
+                <>
+                  <div class="media-tabs">
+                    <span class="media-tab-title">{project.code} · HARDWARE VIEW</span>
+                    <div class="tab-group" role="group" aria-label="切换辣椒采摘机器人视图">
+                      <button type="button" data-tab="field" aria-pressed="true">温室实拍</button>
+                      <button type="button" data-tab="detect3d" aria-pressed="false">三维定位</button>
+                      <button type="button" data-tab="cad" aria-pressed="false">整机 CAD</button>
+                      <button type="button" data-tab="pcb" aria-pressed="false">底盘 PCB</button>
+                    </div>
+                  </div>
+                  <div class="system-media-stage" data-tab-panel="field">
+                    <img src={project.fieldImage} alt="辣椒采摘机器人温室现场实拍" loading="lazy" data-lightbox />
+                  </div>
+                  <div class="system-media-stage" style="background:#080d14;" data-tab-panel="detect3d" hidden>
+                    <img src="/media/pepper/detect-3d-single.webp" alt="YOLO 检测辣椒果体并经 RGB-D 深度反投影得到相机坐标系三维坐标" style="object-fit:contain;max-height:300px;" loading="lazy" data-lightbox />
+                  </div>
+                  <div class="system-media-stage cad-bg" data-tab-panel="cad" hidden>
+                    <img src={project.cadImage} alt="辣椒采摘机器人整机三维 CAD 装配图" loading="lazy" data-lightbox />
+                  </div>
+                  <div class="system-media-stage" style="background:#080d14;padding:0.75rem;" data-tab-panel="pcb" hidden>
+                    <img src="/media/pepper-pcb.webp" alt="自研 ESP32-S3 底盘控制板 PCB 3D 视图" style="object-fit:contain;max-height:280px;" loading="lazy" data-lightbox />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div class="media-tabs">
+                    <span class="media-tab-title">{project.code} · SIMULATION VIEW</span>
+                    <div class="tab-group" role="group" aria-label="切换仓储仿真视图">
+                      <button type="button" data-tab="sim-main" aria-pressed="true">全景运行</button>
+                      <button type="button" data-tab="sim-blue" aria-pressed="false">B/C 仓搬运</button>
+                    </div>
+                  </div>
+                  <div class="system-media-stage" style="background:#080d14;padding:0.5rem;" data-tab-panel="sim-main">
+                    <img src={project.cover} alt={project.coverAlt} style="object-fit:contain;" loading="lazy" data-lightbox />
+                  </div>
+                  <div class="system-media-stage" style="background:#080d14;padding:0.5rem;" data-tab-panel="sim-blue" hidden>
+                    <img src="/media/aic/aic-stage-blue.webp" alt="Gazebo、RViz2 与 Foxglove 同屏展示蓝色货物抓取与 B 仓库分配状态" style="object-fit:contain;" loading="lazy" data-lightbox />
+                  </div>
+                </>
+              )}
+            </div>
+
+            <div class="system-body">
+              <div class="system-meta-top">
+                <div class="tag-row">
+                  <span class="pill pill-amber">{project.code}</span>
+                  <span class="pill pill-accent">{project.role}</span>
+                </div>
+                <span class="mono" style="font-size:0.76rem;color:var(--muted);">{project.period}</span>
+              </div>
+
+              <div>
+                <h3>{project.title}</h3>
+                <p class="system-en">{project.enTitle}</p>
+              </div>
+
+              <p>{project.summary}</p>
+
+              <div class="system-result">
+                <strong>OUTCOME</strong>
+                <span>{project.result}</span>
+              </div>
+
+              <div class="pipeline">
+                <span class="pipeline-label">FLOW</span>
+                {project.pipeline.map((step, i) => (
+                  <>
+                    <span class="pipeline-node"><i>0{i + 1}</i>{step}</span>
+                    {i < project.pipeline.length - 1 && <span class="pipeline-arrow" aria-hidden="true">→</span>}
+                  </>
+                ))}
+              </div>
+
+              <div class="tag-row">
+                {project.stack.map((tech) => <span class="pill">{tech}</span>)}
+              </div>
+
+              <div class="system-actions">
+                <a class="btn btn-primary" href={`/projects/${project.slug}/`}>查看工程案例与演示视频 ↗</a>
+                {project.repos && project.repos.length > 0 && (
+                  <a class="btn btn-secondary" href={project.repos[0].url} target="_blank" rel="noopener noreferrer">
+                    GitHub 源码 ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC.04 · SUPPORTING HARDWARE & COMPETITIONS -->
+  <section class="section" id="supporting" data-spy="supporting" aria-labelledby="supporting-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">SEC. 04 // HARDWARE & COMPETITION EXPLORATIONS</p>
+          <h2 id="supporting-title">传感硬件复刻与竞赛拓展</h2>
+        </div>
+        <p class="section-sub">覆盖柔性触觉硬件自建、农业装备机电协同与嵌入式物联网控制。</p>
+      </div>
+
+      <div class="support-grid">
+        {profile.supportingProjects.map((item, idx) => (
+          <article class:list={['card card-interactive support-card reveal', idx === 1 ? 'reveal-delay-1' : idx === 2 ? 'reveal-delay-2' : '']}>
+            <div class="system-meta-top">
+              <span class="pill pill-amber">{item.code}</span>
+              <span class="pill">{item.tag}</span>
+            </div>
+            {item.image && (
+              <div class:list={['support-thumb', item.isCad ? 'cad-thumb' : '']}>
+                <img src={item.image} alt={item.imageAlt} loading="lazy" data-lightbox />
+              </div>
+            )}
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+            <div class="tag-row">
+              {item.stack.map((s) => <span class="pill">{s}</span>)}
+            </div>
+            {item.links.length > 0 && (
+              <div class="support-links">
+                {item.links.map((link) => (
+                  <a class="inline-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC.05 · BOM CAPABILITY MATRIX -->
+  <section class="section" id="capabilities" data-spy="capabilities" aria-labelledby="capabilities-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">SEC. 05 // CAPABILITY TRACEABILITY MATRIX (BOM)</p>
+          <h2 id="capabilities-title">机器人全栈能力与项目溯源矩阵</h2>
+        </div>
+        <p class="section-sub">拒绝主观技能百分比进度条——每一项技术栈均直接锚定可核验的真实科研与工程系统。</p>
+      </div>
+
+      <div class="bom-grid">
+        {profile.capabilityMatrix.map((cap, idx) => (
+          <article class:list={['card card-interactive bom-card reveal', idx % 2 === 1 ? 'reveal-delay-1' : '']}>
+            <div>
+              <div class="bom-head">
+                <div>
+                  <span class="bom-id">{cap.id}</span>
+                  <h3>{cap.domain}</h3>
+                </div>
+                <span class="bom-en">{cap.en}</span>
+              </div>
+              <div class="bom-skills" style="margin-top:0.85rem;">
+                {cap.skills.map((skill) => <span class="pill">{skill}</span>)}
+              </div>
+            </div>
+
+            <div class="bom-evidence">
+              <span class="bom-evidence-label">VERIFIED IN →</span>
+              {cap.evidence.map((ev) => (
+                <a class="evidence-chip" href={ev.href}>
+                  <code>{ev.code}</code>
+                  <span>{ev.label}</span>
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC.06 · EDUCATION, COURSEWORK & NATIONAL HONORS -->
+  <section class="section" id="education" data-spy="education" aria-labelledby="education-title">
+    <div class="shell">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">SEC. 06 // EDUCATION, COURSEWORK & HONORS</p>
+          <h2 id="education-title">教育背景、核心课程与竞赛荣誉</h2>
+        </div>
+        <p class="section-sub">扎实的数理与力学功底，连续两学年位居专业前列，多项国家级竞赛负责人/队长经历。</p>
+      </div>
+
+      <div class="edu-grid">
+        <div class="card edu-card reveal">
+          <div class="edu-header">
+            <div>
+              <h3>{profile.education.school} · {profile.education.major}</h3>
+              <p style="font-size:0.84rem;color:var(--muted);margin-top:0.15rem;">
+                {profile.education.schoolTag} · {profile.education.transferNote}
+              </p>
+            </div>
+            <span class="pill pill-accent">{profile.education.period}</span>
+          </div>
+
+          <dl class="edu-metrics">
+            {profile.education.metrics.map((m) => (
+              <div class="edu-metric-item">
+                <dt>{m.label}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div>
+            <p class="sub-heading">CORE COURSEWORK // 数理与工科核心高分课程</p>
+            <div class="course-grid">
+              {profile.education.courses.map((c) => (
+                <div class="course-item">
+                  <span>{c.name}</span>
+                  <strong>{c.score}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="sub-heading">SCHOLARSHIPS // 奖学金荣誉</p>
+            <div class="scholarship-list">
+              {profile.education.scholarships.map((s) => (
+                <span class:list={['pill', s.highlight ? 'pill-amber' : '']}>
+                  {s.name}{s.highlight ? ' · 2024–2025' : ''}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="card awards-card awards-deck-card reveal reveal-delay-1" id="awards-deck-card">
+          <div class="awards-deck-head">
+            <div>
+              <p class="sub-heading" style="margin-bottom:0.15rem;">COMPETITIONS & ENTERPRISE AWARDS</p>
+              <p class="awards-deck-sub">竞赛与企业赛获奖（共 {profile.awards.length} 项 · 滑动聚焦展开）</p>
+            </div>
+            <div class="awards-deck-controls">
+              <button type="button" class="deck-btn" id="awards-up" aria-label="向上滚动获奖列表">↑</button>
+              <button type="button" class="deck-btn" id="awards-down" aria-label="向下滚动获奖列表">↓</button>
+              <button type="button" class="deck-btn deck-toggle" id="awards-expand-btn" aria-pressed="false">展开全部</button>
+            </div>
+          </div>
+
+          <div class="awards-viewport" id="awards-viewport" tabindex="0" aria-label="可滑动的获奖记录滚轮列表">
+            <div class="awards-list" id="awards-list">
+              {profile.awards.map((award, idx) => (
+                <div class="award-row" data-award-idx={idx}>
+                  <div class="award-top">
+                    <span class:list={[
+                      'pill',
+                      award.tier === 'gold' ? 'pill-amber' : award.tier === 'silver' ? 'pill-accent' : award.tier === 'enterprise' ? 'pill-emerald' : '',
+                    ]}>
+                      {award.level}
+                    </span>
+                    <span class="mono" style="font-size:0.76rem;color:var(--muted);">{award.year}</span>
+                  </div>
+                  <div class="award-title">{award.title}</div>
+                  <div class="award-meta">
+                    <span>个人角色：{award.role}</span>
+                    <a class="inline-link" href={award.refHref}>对应系统：{award.refCode} ↗</a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="awards-deck-foot">
+            <span class="mono" id="awards-counter">↕ 滑动浏览 · 1 / {profile.awards.length}</span>
+            <div class="awards-progress-track" aria-hidden="true">
+              <div class="awards-progress-fill" id="awards-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC.07 · CONTACT -->
+  <section class="section" id="contact" data-spy="contact" aria-labelledby="contact-title">
+    <div class="shell">
+      <div class="card tech-frame contact-box reveal">
+        <div>
+          <p class="section-kicker">SEC. 07 // CONTACT & COLLABORATION</p>
+          <h2 id="contact-title">欢迎导师与同行联系交流</h2>
+          <p>
+            我正在准备 2027 级保研（推免）申请，重点关注<strong>机器人学习（Imitation Learning / VLA）、视觉触觉灵巧操作、以及移动操作与运动控制</strong>方向。如需获取论文初稿、完整演示录像、成绩单或探讨科研合作，欢迎随时邮件或电话联系。
+          </p>
+          <div class="hero-actions" style="margin-top:1.15rem;">
+            <a class="btn btn-primary" href={profile.cvUrl} target="_blank" rel="noopener noreferrer">
+              查看 / 下载一页简历 PDF ↓
+            </a>
+            <a class="btn btn-secondary" href={profile.contact.github} target="_blank" rel="noopener noreferrer">
+              访问 GitHub 主页 ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-channels">
+          <button type="button" class="channel-btn" data-copy={profile.contact.email}>
+            <span class="channel-left">
+              <span class="channel-label">QQ EMAIL</span>
+              <span class="channel-value">{profile.contact.email}</span>
+            </span>
+            <span class="channel-action">点击复制</span>
+          </button>
+
+          <button type="button" class="channel-btn" data-copy={profile.contact.phone}>
+            <span class="channel-left">
+              <span class="channel-label">MOBILE PHONE</span>
+              <span class="channel-value">{profile.contact.phone}</span>
+            </span>
+            <span class="channel-action">点击复制</span>
+          </button>
+
+          <a class="channel-btn" href={profile.contact.github} target="_blank" rel="noopener noreferrer">
+            <span class="channel-left">
+              <span class="channel-label">GITHUB</span>
+              <span class="channel-value">github.com/{profile.contact.githubHandle}</span>
+            </span>
+            <span class="channel-action">打开主页 ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Multi-tab media viewers (Featured Paper + Pepper Robot)
+    document.querySelectorAll('[data-tab-viewer]').forEach((viewer) => {
+      const buttons = viewer.querySelectorAll('[data-tab]');
+      const panels = viewer.querySelectorAll('[data-tab-panel]');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          panels.forEach((p) => {
+            const show = p.getAttribute('data-tab-panel') === target;
+            p.hidden = !show;
+            if (!show) {
+              const vid = p.querySelector('video');
+              if (vid && !vid.paused) vid.pause();
+            }
+          });
+        });
+      });
+    });
+
+    // 2. Subtle Robotic Spatial Mesh Canvas in Hero Background
+    const bgCanvas = document.getElementById('hero-kinematics-canvas');
+    if (bgCanvas instanceof HTMLCanvasElement) {
+      const ctx = bgCanvas.getContext('2d');
+      let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pointer = { x: -999, y: -999 };
+      const nodes = [];
+      const NODE_COUNT = 26;
+
+      function resizeCanvas() {
+        const rect = bgCanvas.getBoundingClientRect();
+        W = rect.width;
+        H = rect.height;
+        bgCanvas.width = Math.max(1, Math.floor(W * dpr));
+        bgCanvas.height = Math.max(1, Math.floor(H * dpr));
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resizeCanvas();
+      for (let i = 0; i < NODE_COUNT; i++) {
+        nodes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: (Math.random() - 0.5) * 0.28,
+          r: 1.4 + Math.random() * 1.4,
+        });
+      }
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      const heroSec = bgCanvas.closest('.hero');
+      heroSec?.addEventListener('pointermove', (e) => {
+        const rect = bgCanvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+      }, { passive: true });
+      heroSec?.addEventListener('pointerleave', () => { pointer.x = -999; pointer.y = -999; });
+
+      function drawMesh() {
+        if (!ctx) return;
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        const lineRgb = isLight ? '37, 99, 235' : '96, 165, 250';
+        const nodeRgb = isLight ? '29, 78, 216' : '147, 197, 253';
+
+        ctx.clearRect(0, 0, W, H);
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!reducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 0 || n.x > W) n.vx *= -1;
+            if (n.y < 0 || n.y > H) n.vy *= -1;
+          }
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const dist = Math.hypot(n.x - m.x, n.y - m.y);
+            if (dist < 175) {
+              ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 175) * (isLight ? 0.14 : 0.16)})`;
+              ctx.lineWidth = 0.85;
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              ctx.stroke();
+            }
+          }
+          const pd = Math.hypot(n.x - pointer.x, n.y - pointer.y);
+          if (pd < 190) {
+            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - pd / 190) * 0.3})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.stroke();
+          }
+          ctx.fillStyle = `rgba(${nodeRgb}, ${isLight ? 0.28 : 0.42})`;
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (!reducedMotion) requestAnimationFrame(drawMesh);
+      }
+
+      drawMesh();
+      window.addEventListener('zy-theme-change', () => { if (reducedMotion) drawMesh(); });
+    }
+
+    // 3. Scientific 8x8 Tactile Array + Real-Time Prediction vs. Observed Sparkline
+    const matrixEl = document.getElementById('hero-tactile-matrix');
+    const sparkCanvas = document.getElementById('tactile-sparkline');
+    const statusEl = document.getElementById('tactile-status');
+    const valPred = document.getElementById('val-pred');
+    const valObs = document.getElementById('val-obs');
+    const valDiv = document.getElementById('val-div');
+    const modeBtns = document.querySelectorAll('[data-tactile-mode]');
+
+    if (!matrixEl) return;
+
+    const cells = [];
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const div = document.createElement('div');
+        div.className = 'tactile-cell';
+        matrixEl.appendChild(div);
+        cells.push({ el: div, r, c });
+      }
+    }
+
+    const states = {
+      normal: {
+        status: '● NOMINAL · 接触符合正常预期',
+        color: '#34d399',
+        pred: 0.94,
+        obs: 0.89,
+        div: 0.05,
+        center: [3.5, 3.5],
+        sigma: 2.05,
+        gain: 0.96,
+      },
+      empty: {
+        status: '▲ ALERT (2.56s) · 抓空偏离 → 规则重抓',
+        color: '#f59e0b',
+        pred: 0.91,
+        obs: 0.06,
+        div: 0.85,
+        center: [3.5, 3.5],
+        sigma: 1.35,
+        gain: 0.14,
+      },
+      drop: {
+        status: '▲ ALERT (4.78s) · 搬运掉落 → 规则恢复',
+        color: '#f87171',
+        pred: 0.96,
+        obs: 0.11,
+        div: 0.85,
+        center: [6.0, 4.2],
+        sigma: 1.25,
+        gain: 0.24,
+      },
+    };
+
+    // Scientific thermal color ramp (deep obsidian -> cyan -> bright blue -> amber -> crimson)
+    function thermalColor(v, mode) {
+      if (mode === 'normal') {
+        if (v < 0.35) return `rgba(30, 64, 175, ${(0.22 + v * 1.1).toFixed(2)})`;
+        if (v < 0.7) return `rgba(56, 189, 248, ${(0.45 + v * 0.55).toFixed(2)})`;
+        return `rgba(52, 211, 153, ${(0.65 + v * 0.35).toFixed(2)})`;
+      }
+      if (mode === 'empty') {
+        return `rgba(245, 158, 11, ${(0.08 + v * 0.85).toFixed(2)})`;
+      }
+      return `rgba(248, 113, 113, ${(0.08 + v * 0.9).toFixed(2)})`;
+    }
+
+    let currentMode = 'normal';
+    let phase = 0;
+    const HIST = 44;
+    const predHist = new Array(HIST).fill(0.92);
+    const obsHist = new Array(HIST).fill(0.88);
+
+    function drawSparkline() {
+      if (!(sparkCanvas instanceof HTMLCanvasElement)) return;
+      const sctx = sparkCanvas.getContext('2d');
+      if (!sctx) return;
+      const W = sparkCanvas.width;
+      const H = sparkCanvas.height;
+      const cfg = states[currentMode];
+
+      sctx.clearRect(0, 0, W, H);
+
+      // Horizontal reference guide lines
+      sctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+      sctx.lineWidth = 1;
+      [0.25, 0.5, 0.75].forEach((f) => {
+        const y = H * f;
+        sctx.beginPath();
+        sctx.moveTo(0, y);
+        sctx.lineTo(W, y);
+        sctx.stroke();
+      });
+
+      const xStep = W / (HIST - 1);
+      const yMap = (v) => H - 6 - v * (H - 12);
+
+      // Shade divergence gap when anomaly active
+      if (currentMode !== 'normal') {
+        sctx.fillStyle = currentMode === 'empty' ? 'rgba(245, 158, 11, 0.18)' : 'rgba(248, 113, 113, 0.2)';
+        sctx.beginPath();
+        for (let i = 0; i < HIST; i++) {
+          const x = i * xStep;
+          if (i === 0) sctx.moveTo(x, yMap(predHist[i]));
+          else sctx.lineTo(x, yMap(predHist[i]));
+        }
+        for (let i = HIST - 1; i >= 0; i--) {
+          sctx.lineTo(i * xStep, yMap(obsHist[i]));
+        }
+        sctx.closePath();
+        sctx.fill();
+      }
+
+      // Predicted curve (dashed ice-blue)
+      sctx.save();
+      sctx.setLineDash([4, 3]);
+      sctx.strokeStyle = '#60a5fa';
+      sctx.lineWidth = 1.6;
+      sctx.beginPath();
+      predHist.forEach((v, i) => {
+        const x = i * xStep, y = yMap(v);
+        if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      });
+      sctx.stroke();
+      sctx.restore();
+
+      // Observed curve (solid emerald/amber/red)
+      sctx.strokeStyle = cfg.color;
+      sctx.lineWidth = 2;
+      sctx.beginPath();
+      obsHist.forEach((v, i) => {
+        const x = i * xStep, y = yMap(v);
+        if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+      });
+      sctx.stroke();
+    }
+
+    function tickTactile() {
+      const cfg = states[currentMode];
+      const wobble = Math.sin(phase) * 0.3;
+      cells.forEach(({ el, r, c }) => {
+        const dr = r - (cfg.center[0] + wobble);
+        const dc = c - (cfg.center[1] - wobble * 0.6);
+        const dist2 = dr * dr + dc * dc;
+        const val = Math.min(1, Math.max(0.03, cfg.gain * Math.exp(-dist2 / (2 * cfg.sigma * cfg.sigma))));
+        el.style.backgroundColor = thermalColor(val, currentMode);
+      });
+
+      const pNext = Math.min(0.99, Math.max(0.05, cfg.pred + Math.sin(phase * 0.7) * 0.025));
+      const oNext = Math.min(0.99, Math.max(0.02, cfg.obs + Math.cos(phase * 1.1) * 0.03));
+      predHist.push(pNext); predHist.shift();
+      obsHist.push(oNext); obsHist.shift();
+      drawSparkline();
+      phase += 0.42;
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      const cfg = states[mode];
+      modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-tactile-mode') === mode)));
+      if (statusEl) {
+        statusEl.textContent = cfg.status;
+        statusEl.style.color = cfg.color;
+      }
+      if (valPred) valPred.textContent = cfg.pred.toFixed(2);
+      if (valObs) valObs.textContent = cfg.obs.toFixed(2);
+      if (valDiv) {
+        valDiv.textContent = cfg.div.toFixed(2);
+        valDiv.style.color = cfg.div > 0.3 ? cfg.color : 'var(--accent)';
+      }
+      // Smoothly seed recent samples so the transition looks crisp immediately
+      for (let i = HIST - 14; i < HIST; i++) {
+        predHist[i] = cfg.pred;
+        obsHist[i] = cfg.obs;
+      }
+      tickTactile();
+    }
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setMode(btn.getAttribute('data-tactile-mode') || 'normal'));
+    });
+
+    setMode('normal');
+    if (!reducedMotion) {
+      setInterval(tickTactile, 260);
+    }
+
+    // 4. Interactive Depth-Scaling Scroll Deck for Awards (SEC.06)
+    const deckCard = document.getElementById('awards-deck-card');
+    const viewport = document.getElementById('awards-viewport');
+    const upBtn = document.getElementById('awards-up');
+    const downBtn = document.getElementById('awards-down');
+    const expandBtn = document.getElementById('awards-expand-btn');
+    const counterEl = document.getElementById('awards-counter');
+    const progEl = document.getElementById('awards-progress-fill');
+
+    if (viewport && deckCard) {
+      const rows = Array.from(viewport.querySelectorAll('.award-row'));
+      let rafDeck = 0;
+
+      function updateDeckTransforms() {
+        rafDeck = 0;
+        const expanded = deckCard.classList.contains('is-expanded');
+        if (expanded) {
+          rows.forEach((row) => {
+            row.style.transform = '';
+            row.style.opacity = '';
+            row.classList.remove('is-focus', 'is-tucked');
+          });
+          return;
+        }
+
+        const vpRect = viewport.getBoundingClientRect();
+        const vpH = vpRect.height || 440;
+        // Focus zone is slightly below upper third so scrolled-up items shrink smoothly while incoming bottom items grow into prominence
+        const focusCenter = vpRect.top + vpH * 0.56;
+        let activeIdx = 0;
+        let minDist = Infinity;
+
+        rows.forEach((row, i) => {
+          const r = row.getBoundingClientRect();
+          const rowCenter = r.top + r.height * 0.5;
+          const distFromTop = r.top - vpRect.top;
+          const distFromFocus = Math.abs(rowCenter - focusCenter);
+
+          if (distFromFocus < minDist) {
+            minDist = distFromFocus;
+            activeIdx = i;
+          }
+
+          let scale = 1;
+          let opacity = 1;
+          if (distFromTop < 28) {
+            // Top exiting / folding items shrink and tuck subtly
+            const ratio = Math.min(1, Math.max(0, (28 - distFromTop) / 140));
+            scale = 1 - ratio * 0.11;
+            opacity = 1 - ratio * 0.52;
+            row.classList.toggle('is-tucked', ratio > 0.25);
+          } else if (r.bottom > vpRect.bottom - 18) {
+            // Bottom incoming items smoothly expand from compact scale to 1.0
+            const ratio = Math.min(1, Math.max(0, (r.bottom - (vpRect.bottom - 18)) / 130));
+            scale = 1 - ratio * 0.07;
+            opacity = 1 - ratio * 0.35;
+            row.classList.remove('is-tucked');
+          } else {
+            row.classList.remove('is-tucked');
+          }
+
+          if (!reducedMotion) {
+            row.style.transform = `scale(${scale.toFixed(3)})`;
+            row.style.opacity = opacity.toFixed(3);
+          }
+          row.classList.toggle('is-focus', distFromFocus < 88);
+        });
+
+        const maxScroll = Math.max(1, viewport.scrollHeight - viewport.clientHeight);
+        const pct = Math.min(100, Math.max(12, ((viewport.scrollTop / maxScroll) * 88) + 12));
+        if (progEl) progEl.style.width = `${pct.toFixed(1)}%`;
+        if (counterEl) counterEl.textContent = `↕ 滑动浏览 · ${activeIdx + 1} / ${rows.length}`;
+      }
+
+      function scheduleDeck() {
+        if (!rafDeck) rafDeck = requestAnimationFrame(updateDeckTransforms);
+      }
+
+      viewport.addEventListener('scroll', scheduleDeck, { passive: true });
+      window.addEventListener('resize', scheduleDeck, { passive: true });
+      scheduleDeck();
+
+      upBtn?.addEventListener('click', () => {
+        viewport.scrollBy({ top: -140, behavior: 'smooth' });
+      });
+      downBtn?.addEventListener('click', () => {
+        viewport.scrollBy({ top: 140, behavior: 'smooth' });
+      });
+      expandBtn?.addEventListener('click', () => {
+        const next = !deckCard.classList.contains('is-expanded');
+        deckCard.classList.toggle('is-expanded', next);
+        expandBtn.setAttribute('aria-pressed', String(next));
+        expandBtn.textContent = next ? '收起滚轮' : '展开全部';
+        scheduleDeck();
+      });
+    }
+  })();
+</script>

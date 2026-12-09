@@ -1,0 +1,475 @@
+---
+import '../styles/site.css';
+import { profile } from '../data/profile.js';
+
+const {
+  title = profile.title,
+  description = profile.description,
+  activeNav = 'home',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#05080d" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('zy-theme');
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          const meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#eef3f9' : '#05080d');
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+
+    <!-- Precision CAD Concentric Workspace Arcs (Visible only in Light Mode · L1) -->
+    <svg class="light-blueprint-decor" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g stroke="#2563eb" fill="none" opacity="0.14">
+        <circle cx="1360" cy="110" r="140" stroke-dasharray="5 5" stroke-width="1" />
+        <circle cx="1360" cy="110" r="230" stroke-width="0.9" />
+        <circle cx="1360" cy="110" r="320" stroke-dasharray="2 7" stroke-width="0.8" />
+        <line x1="1010" y1="110" x2="1440" y2="110" stroke-width="0.8" />
+        <line x1="1360" y1="0" x2="1360" y2="450" stroke-width="0.8" />
+        <circle cx="70" cy="820" r="160" stroke-dasharray="6 5" stroke-width="0.9" />
+        <circle cx="70" cy="820" r="250" stroke-width="0.8" />
+        <line x1="0" y1="820" x2="340" y2="820" stroke-width="0.7" />
+        <line x1="70" y1="540" x2="70" y2="900" stroke-width="0.7" />
+      </g>
+    </svg>
+
+    <header class="site-header">
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+      <div class="shell nav-bar">
+        <a href="/" class="brand" aria-label="返回于卓凡首页">
+          <span class="brand-mark">{profile.monogram}</span>
+          <span class="brand-text">
+            <strong>{profile.name}</strong>
+            <span>{profile.enName}</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="主导航">
+          <a href="/#about" data-nav-section="about" class:list={[{ active: activeNav === 'about' }]}><span>01</span>关于</a>
+          <a href="/#research" data-nav-section="research" class:list={[{ active: activeNav === 'research' }]}><span>02</span>在研论文</a>
+          <a href="/#projects" data-nav-section="projects" class:list={[{ active: activeNav === 'projects' }]}><span>03</span>机器人系统</a>
+          <a href="/#capabilities" data-nav-section="capabilities" class:list={[{ active: activeNav === 'capabilities' }]}><span>04</span>能力矩阵</a>
+          <a href="/#education" data-nav-section="education" class:list={[{ active: activeNav === 'education' }]}><span>05</span>教育与荣誉</a>
+          <a href="/#contact" data-nav-section="contact" class:list={[{ active: activeNav === 'contact' }]}><span>06</span>联系</a>
+        </nav>
+
+        <div class="nav-actions">
+          <span class="hud-coords" id="hud-coords" aria-hidden="true">X:0000 Y:0000</span>
+
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="切换深色/浅色主题"
+            title="切换深空黑曜石 / 工程图纸浅色模式"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20.5 14.8A8.5 8.5 0 1 1 9.2 3.5a6.8 6.8 0 0 0 11.3 11.3Z" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <a
+            class="icon-btn"
+            href={profile.contact.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub 主页"
+            title={`GitHub: ${profile.contact.githubHandle}`}
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z" />
+            </svg>
+          </a>
+
+          <a class="nav-cv" href={profile.cvUrl} target="_blank" rel="noopener noreferrer">
+            <span>简历 PDF</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn menu-btn"
+            id="mobile-menu-btn"
+            aria-label="展开导航菜单"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="shell mobile-drawer-inner">
+          <a href="/#about">01 · 关于我与研究问题</a>
+          <a href="/#research">02 · 在研论文（视觉触觉 ACT）</a>
+          <a href="/#projects">03 · 核心机器人系统</a>
+          <a href="/#capabilities">04 · 能力-项目溯源矩阵</a>
+          <a href="/#education">05 · 教育背景与竞赛荣誉</a>
+          <a href="/#contact">06 · 联系方式与简历</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <div class="footer-title">
+            <span class="brand-mark small">{profile.monogram}</span>
+            <strong>{profile.name} · {profile.enName}</strong>
+          </div>
+          <p>{profile.affiliation} · {profile.department}</p>
+          <p class="footer-meta">REV. 2026.12 · PHYSICAL AI PORTFOLIO · GITHUB PAGES READY</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="/research/tactile-recovery/">在研论文专题页</a>
+          <a href="/projects/pepper-robot/">辣椒采摘真机</a>
+          <a href="/projects/warehouse/">AIC 仓储仿真</a>
+          <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer">个人简历 PDF</a>
+          <a href={profile.contact.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+
+        <div class="footer-contact">
+          <button type="button" class="footer-copy" data-copy={profile.contact.email}>
+            <span class="mono-label">EMAIL</span>
+            <span>{profile.contact.email}</span>
+          </button>
+          <button type="button" class="footer-copy" data-copy={profile.contact.phone}>
+            <span class="mono-label">PHONE</span>
+            <span>{profile.contact.phone}</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Global Lightbox Modal -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="图片高清预览">
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <div class="lightbox-content">
+        <button type="button" class="lightbox-close" data-lightbox-close aria-label="关闭预览">✕</button>
+        <div class="lightbox-stage">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <!-- Copy Toast -->
+    <div class="toast" id="copy-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- M1 Precision CAD Crosshair & Compact Sonar Ripple Canvas (Desktop Fine-Pointer Only) -->
+    <canvas id="cursor-fx-canvas" class="cursor-fx-canvas" aria-hidden="true"></canvas>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // 1. Theme toggle + custom event so canvases re-sync colors
+        const toggleBtn = document.getElementById('theme-toggle');
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+        toggleBtn?.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('zy-theme', next); } catch (_) {}
+          if (themeMeta) themeMeta.setAttribute('content', next === 'light' ? '#eef3f9' : '#05080d');
+          window.dispatchEvent(new CustomEvent('zy-theme-change', { detail: { theme: next } }));
+        });
+
+        // 2. Mobile drawer
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const drawer = document.getElementById('mobile-drawer');
+        menuBtn?.addEventListener('click', () => {
+          const open = drawer.hidden;
+          drawer.hidden = !open;
+          menuBtn.setAttribute('aria-expanded', String(open));
+        });
+        drawer?.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            drawer.hidden = true;
+            menuBtn?.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // 3. Top scroll progress bar + subtle HUD pointer coordinate telemetry
+        const progressEl = document.getElementById('scroll-progress');
+        const coordsEl = document.getElementById('hud-coords');
+
+        function updateProgress() {
+          if (!progressEl) return;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+          progressEl.style.transform = `scaleX(${pct / 100})`;
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+
+        if (!reducedMotion) {
+          let rafCoord = 0;
+          let mx = 0, my = 0;
+          window.addEventListener('pointermove', (e) => {
+            mx = Math.round(e.clientX);
+            my = Math.round(e.clientY + window.scrollY);
+            if (!rafCoord) {
+              rafCoord = requestAnimationFrame(() => {
+                if (coordsEl) {
+                  coordsEl.textContent = `X:${String(mx).padStart(4, '0')} Y:${String(my).padStart(4, '0')}`;
+                }
+                rafCoord = 0;
+              });
+            }
+          }, { passive: true });
+
+          // 4. Precision specular mouse-follow spotlight on cards
+          document.querySelectorAll('.card').forEach((card) => {
+            card.addEventListener('pointermove', (e) => {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+              card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            }, { passive: true });
+          });
+
+          // 5. Silky staggered scroll reveal
+          const revealTargets = document.querySelectorAll('.reveal');
+          if ('IntersectionObserver' in window && revealTargets.length > 0) {
+            const io = new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  io.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+            revealTargets.forEach((el) => io.observe(el));
+          } else {
+            revealTargets.forEach((el) => el.classList.add('is-visible'));
+          }
+        } else {
+          document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+        }
+
+        // 6. Active ScrollSpy for top nav & PCB vertical rail
+        const spySections = Array.from(document.querySelectorAll('section[data-spy]'));
+        const navLinks = Array.from(document.querySelectorAll('[data-nav-section]'));
+        const railLinks = Array.from(document.querySelectorAll('[data-rail-section]'));
+
+        if (spySections.length > 0 && 'IntersectionObserver' in window) {
+          const spy = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const id = entry.target.getAttribute('data-spy');
+              navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav-section') === id));
+              railLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('data-rail-section') === id));
+            });
+          }, { rootMargin: '-28% 0px -56% 0px', threshold: 0 });
+          spySections.forEach((s) => spy.observe(s));
+        }
+
+        // 7. Copy to clipboard with toast
+        const toast = document.getElementById('copy-toast');
+        let toastTimer;
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.hidden = false;
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+        }
+        document.querySelectorAll('[data-copy]').forEach((el) => {
+          el.addEventListener('click', async () => {
+            const val = el.getAttribute('data-copy');
+            if (!val) return;
+            try {
+              await navigator.clipboard.writeText(val);
+              showToast(`已复制：${val}`);
+            } catch (_) {
+              showToast(`请手动复制：${val}`);
+            }
+          });
+        });
+
+        // 8. Global image lightbox
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbCap = document.getElementById('lightbox-caption');
+
+        function closeLightbox() {
+          if (!lb) return;
+          lb.hidden = true;
+          document.body.style.overflow = '';
+        }
+
+        document.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!(target instanceof HTMLElement)) return;
+          if (target.closest('[data-lightbox-close]')) {
+            closeLightbox();
+            return;
+          }
+          const img = target.closest('img[data-lightbox]');
+          if (img instanceof HTMLImageElement && lb && lbImg && lbCap) {
+            e.preventDefault();
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt || '';
+            const fig = img.closest('figure');
+            const cap = fig?.querySelector('figcaption')?.textContent?.trim() || img.alt || '';
+            lbCap.textContent = cap;
+            lb.hidden = false;
+            document.body.style.overflow = 'hidden';
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && lb && !lb.hidden) closeLightbox();
+        });
+
+        // 9. M1 Precision CAD Crosshair + Refined Compact Sonar Ripple (Desktop fine-pointer only)
+        const fxCanvas = document.getElementById('cursor-fx-canvas');
+        const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+        if (fxCanvas instanceof HTMLCanvasElement && isFinePointer && !reducedMotion) {
+          const fctx = fxCanvas.getContext('2d');
+          let fw = 0, fh = 0, fdpr = Math.min(window.devicePixelRatio || 1, 2);
+          const ptr = { x: -200, y: -200, active: false, hovering: false };
+          const lag = { x: -200, y: -200 };
+          const ripples = [];
+          const INTERACTIVE_SEL = 'a, button, [role="button"], img[data-lightbox], video, summary, input';
+
+          function resizeFx() {
+            fw = window.innerWidth;
+            fh = window.innerHeight;
+            fxCanvas.width = Math.max(1, Math.floor(fw * fdpr));
+            fxCanvas.height = Math.max(1, Math.floor(fh * fdpr));
+            if (fctx) fctx.setTransform(fdpr, 0, 0, fdpr, 0, 0);
+          }
+          resizeFx();
+          window.addEventListener('resize', resizeFx, { passive: true });
+
+          window.addEventListener('pointermove', (e) => {
+            if (!ptr.active) { lag.x = e.clientX; lag.y = e.clientY; }
+            ptr.x = e.clientX;
+            ptr.y = e.clientY;
+            ptr.active = true;
+            const el = e.target;
+            ptr.hovering = el instanceof Element && Boolean(el.closest(INTERACTIVE_SEL));
+          }, { passive: true });
+
+          document.addEventListener('pointerleave', () => {
+            ptr.active = false;
+            ptr.hovering = false;
+          });
+
+          window.addEventListener('pointerdown', (e) => {
+            const x = e.clientX, y = e.clientY;
+            // Compact refined dual concentric sonar ping (ease-out)
+            ripples.push({ x, y, t: 0, dur: 0.44, r0: 4, r1: 38, alpha: 0.68, width: 1.35 });
+            ripples.push({ x, y, t: 0, dur: 0.34, r0: 2, r1: 22, alpha: 0.5, width: 1.1 });
+          }, { passive: true });
+
+          let lastTs = performance.now();
+          function renderFx(now) {
+            const dt = Math.min(0.05, (now - lastTs) / 1000);
+            lastTs = now;
+            if (!fctx) return;
+
+            fctx.clearRect(0, 0, fw, fh);
+            const isLight = root.getAttribute('data-theme') === 'light';
+            const primary = isLight ? '29, 78, 216' : '96, 165, 250';
+            const secondary = isLight ? '4, 120, 87' : '52, 211, 153';
+
+            // Update & draw compact ease-out sonar ripples
+            for (let i = ripples.length - 1; i >= 0; i--) {
+              const rp = ripples[i];
+              rp.t += dt;
+              const p = rp.t / rp.dur;
+              if (p >= 1) { ripples.splice(i, 1); continue; }
+              const eased = 1 - Math.pow(1 - p, 2.4);
+              const radius = rp.r0 + (rp.r1 - rp.r0) * eased;
+              const alpha = rp.alpha * (1 - p);
+              fctx.strokeStyle = `rgba(${primary}, ${alpha.toFixed(3)})`;
+              fctx.lineWidth = rp.width;
+              fctx.beginPath();
+              fctx.arc(rp.x, rp.y, radius, 0, Math.PI * 2);
+              fctx.stroke();
+            }
+
+            if (ptr.active) {
+              lag.x += (ptr.x - lag.x) * 0.24;
+              lag.y += (ptr.y - lag.y) * 0.24;
+
+              fctx.strokeStyle = `rgba(${primary}, ${ptr.hovering ? 0.88 : 0.58})`;
+              fctx.lineWidth = 1.25;
+
+              if (ptr.hovering) {
+                // Crisp corner lock-on brackets around interactive targets
+                const s = 15, c = 5;
+                fctx.beginPath();
+                fctx.moveTo(lag.x - s, lag.y - s + c); fctx.lineTo(lag.x - s, lag.y - s); fctx.lineTo(lag.x - s + c, lag.y - s);
+                fctx.moveTo(lag.x + s - c, lag.y - s); fctx.lineTo(lag.x + s, lag.y - s); fctx.lineTo(lag.x + s, lag.y - s + c);
+                fctx.moveTo(lag.x + s, lag.y + s - c); fctx.lineTo(lag.x + s, lag.y + s); fctx.lineTo(lag.x + s - c, lag.y + s);
+                fctx.moveTo(lag.x - s + c, lag.y + s); fctx.lineTo(lag.x - s, lag.y + s); fctx.lineTo(lag.x - s, lag.y + s - c);
+                fctx.stroke();
+              } else {
+                const r = 12;
+                fctx.beginPath();
+                fctx.arc(lag.x, lag.y, r, 0, Math.PI * 2);
+                fctx.stroke();
+                fctx.beginPath();
+                fctx.moveTo(lag.x - r - 4, lag.y); fctx.lineTo(lag.x - r + 2, lag.y);
+                fctx.moveTo(lag.x + r - 2, lag.y); fctx.lineTo(lag.x + r + 4, lag.y);
+                fctx.moveTo(lag.x, lag.y - r - 4); fctx.lineTo(lag.x, lag.y - r + 2);
+                fctx.moveTo(lag.x, lag.y + r - 2); fctx.lineTo(lag.x, lag.y + r + 4);
+                fctx.stroke();
+              }
+
+              // Subtle emerald telemetry center dot
+              fctx.fillStyle = `rgba(${secondary}, 0.88)`;
+              fctx.beginPath();
+              fctx.arc(ptr.x, ptr.y, 1.9, 0, Math.PI * 2);
+              fctx.fill();
+
+              // Compact coordinate micro-tag (kept inside viewport right/top bounds)
+              const label = `${Math.round(ptr.x)},${Math.round(ptr.y + window.scrollY)}`;
+              const lx = lag.x + 17 + 68 > fw ? lag.x - 68 : lag.x + 17;
+              const ly = lag.y - 12 < 16 ? lag.y + 20 : lag.y - 11;
+              fctx.font = '10px "JetBrains Mono", Consolas, monospace';
+              fctx.fillStyle = `rgba(${primary}, ${isLight ? 0.72 : 0.68})`;
+              fctx.fillText(label, lx, ly);
+            }
+
+            requestAnimationFrame(renderFx);
+          }
+          requestAnimationFrame(renderFx);
+        }
+      })();
+    </script>
+  </body>
+</html>

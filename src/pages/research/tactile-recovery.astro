@@ -1,0 +1,501 @@
+---
+import Base from '../../layouts/Base.astro';
+import { profile } from '../../data/profile.js';
+
+const paper = profile.featuredPaper;
+---
+<Base
+  title={`${paper.title}｜${profile.name}`}
+  description={paper.summary}
+  activeNav="research"
+>
+  <!-- Paper Hero Header -->
+  <section class="page-hero">
+    <div class="shell">
+      <a class="back-crumb" href="/#research">← 返回个人主页 · 在研科研</a>
+
+      <div class="detail-header-grid">
+        <div>
+          <div class="tag-row">
+            <span class="pill pill-amber">{paper.code} · PAPER PROJECT PAGE</span>
+            <span class="pill pill-emerald">{paper.badge}</span>
+            <span class="pill">{paper.period}</span>
+          </div>
+          <h1 class="detail-title">机器人掉落物体后，<br />怎样发现异常并学会重抓？</h1>
+          <p class="detail-subtitle">
+            论文暂定题目：《{paper.title}》<br />
+            {paper.enTitle}
+          </p>
+          <p class="detail-lead">
+            从正常示范中学习夹爪应该何时接触物体；执行中遇到抓空或搬运掉落时，以预测接触与实测接触的因果偏离实时触发规则恢复。保留包含异常前执行的完整恢复轨迹，在等总训练预算下重训动作策略，再于关闭监测与接管的独立测试中验证策略是否真正学会重抓。
+          </p>
+        </div>
+
+        <aside class="card tech-frame detail-meta-card" aria-label="论文项目元数据">
+          <div class="spec-header" style="margin-bottom:0.2rem;">
+            <span>RESEARCH SPEC // {paper.code}</span>
+            <span>IN PREP</span>
+          </div>
+          <dl>
+            <div class="detail-meta-row"><dt>AUTHOR</dt><dd>{profile.name}（独立研究）</dd></div>
+            <div class="detail-meta-row"><dt>BENCHMARK</dt><dd>MuJoCo 单臂插入仿真</dd></div>
+            <div class="detail-meta-row"><dt>HARDWARE</dt><dd>VX300s · D455 · C922 · 12×32 触觉阵列</dd></div>
+            <div class="detail-meta-row"><dt>DETECTION</dt><dd>60/61 失败报警 · 3/29 误报</dd></div>
+            <div class="detail-meta-row"><dt>RETRAIN</dt><dd>掉落扰动 4/20 → 15/20</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="pipeline" style="margin-top:1.35rem;" aria-label="方法闭环流水线">
+        <span class="pipeline-label">CLOSED-LOOP PIPELINE</span>
+        {paper.pipeline.map((step, i) => (
+          <>
+            <span class="pipeline-node"><i>0{i + 1}</i>{step}</span>
+            {i < paper.pipeline.length - 1 && <span class="pipeline-arrow" aria-hidden="true">→</span>}
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky Paper Section Navigation -->
+  <div class="sticky-toc-wrap">
+    <nav class="shell toc-strip" aria-label="论文页快速跳转">
+      <a href="#overview">01 系统总览</a>
+      <a href="#method">02 方法与模块</a>
+      <a href="#results">03 仿真定量结果</a>
+      <a href="#video">04 演示与同屏对比</a>
+      <a href="#evidence-curves">05 关键帧与曲线</a>
+      <a href="#hardware">06 真机工作台</a>
+      <a href="#work">07 代码模块</a>
+    </nav>
+  </div>
+
+  <!-- 01 · System Overview -->
+  <section class="section" id="overview">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">01 // SYSTEM OVERVIEW</p>
+          <h2>从触觉异常感知到策略闭环改进</h2>
+        </div>
+        <p class="section-sub">点击任意学术图表即可打开全屏高清灯箱查看曲线与标注细节。</p>
+      </div>
+
+      <figure class="figure-card">
+        <div class="figure-plate">
+          <img
+            src="/media/research/01-system-overview-tactile.png"
+            alt="系统总览图：展示 ACT 执行、触觉报警、规则恢复、收集纠错轨迹、重训与独立评价"
+            data-lightbox
+          />
+        </div>
+        <figcaption>
+          <strong>FIG. 01 · 系统总览与触觉对照</strong>
+          <span>三个关键帧依次展示持物搬运、触觉报警和松爪后保持。每帧并列显示同一时刻的 8×8 实测触觉热图，下方曲线直观对照预测接触概率与实测接触状态。</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 · Method & Modules -->
+  <section class="section" id="method">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">02 // METHOD & ARCHITECTURE</p>
+          <h2>核心方法与三大模块设计</h2>
+        </div>
+        <p class="section-sub">解耦「多模态动作执行」「无阶段划分触觉预测」与「规则恢复纠错回流」三个模块。</p>
+      </div>
+
+      <div class="method-stack">
+        <article class="card method-card">
+          <div class="method-card-head">
+            <h3>M1 · 视觉触觉多模态融合策略（Fusion16）</h3>
+            <span class="pill pill-accent">Cross-Attention · ACT Decoder</span>
+          </div>
+          <p>
+            由关节状态、潜变量和 16 个可学习融合查询向量（Fusion16）组成共享查询，分别通过交叉注意力读取视觉空间特征与时序触觉特征；融合后的多模态记忆输入 ACT 解码器，生成连续动作块（Action Chunk）。
+          </p>
+          <figure class="figure-card">
+            <div class="figure-plate">
+              <img
+                src="/media/research/02-fusion16-architecture.png"
+                alt="Fusion16 从视觉与触觉编码、交叉注意力到 ACT 动作解码的网络结构"
+                loading="lazy"
+                data-lightbox
+              />
+            </div>
+            <figcaption>
+              <strong>FIG. 02 · Fusion16 网络架构</strong>
+              <span>保留视觉空间表征与触觉时序演进，经共享查询汇聚后送入 ACT 解码器。</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="card method-card">
+          <div class="method-card-head">
+            <h3>M2 · 正常接触预期预测与异常报警</h3>
+            <span class="pill pill-amber">Frozen Predictor · Causal Alignment</span>
+          </div>
+          <p>
+            仅利用正常示范轨迹训练独立的冻结触觉预测器，在策略执行时滚动预测未来接触概率，并与到达后的实测触觉信号进行因果对齐。报警完全由预测与实测的接触偏离触发，无需人工划分抓取/搬运/插入操作阶段。
+          </p>
+          <figure class="figure-card">
+            <div class="figure-plate">
+              <img
+                src="/media/research/08-tactile-prediction-rollouts.png"
+                alt="三个单臂插入仿真回合的 RGB、实测触觉热图、接触概率和合力曲线"
+                loading="lazy"
+                data-lightbox
+              />
+            </div>
+            <figcaption>
+              <strong>FIG. 03 · 多回合触觉预测与实测对齐证据</strong>
+              <span>每行对应一个真实保存回合，图像、8×8 热图与接触概率/合力曲线按观测步严格对齐；第三行清晰标出异常回合中预测与实测接触分离的报警区间。</span>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="card method-card">
+          <div class="method-card-head">
+            <h3>M3 · 规则恢复接管与等预算纠错重训</h3>
+            <span class="pill pill-emerald">Rule Teacher · Equal-Budget Retrain</span>
+          </div>
+          <p>
+            首次报警触发仿真规则控制器接管，利用定位信息完成重抓与插入恢复。验收成功后，保留包含「异常前 ACT 执行前缀 → 异常发生 → 规则恢复完成」的完整轨迹纳入纠错训练池。重训时冻结触觉预测器、仅更新 ACT 策略，并在相同总更新预算下与基线对比。
+          </p>
+          <figure class="figure-card">
+            <div class="figure-plate">
+              <img
+                src="/media/research/09-rule-teacher-retrain.png"
+                alt="真实保存的掉落回合经过规则重抓和插入验收，完整轨迹纳入 ACT 纠错训练池及训练验证损失曲线"
+                loading="lazy"
+                data-lightbox
+              />
+            </div>
+            <figcaption>
+              <strong>FIG. 04 · 规则教师恢复轨迹入池与 ACT 重训收敛曲线</strong>
+              <span>展示掉落恢复回合如何完整进入纠错训练分组，右下为加入纠错数据组整批重训的训练/验证 Loss 日志。</span>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Quantitative Simulation Results -->
+  <section class="section" id="results">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">03 // QUANTITATIVE SIMULATION RESULTS</p>
+          <h2>单臂插入仿真定量实验结果</h2>
+        </div>
+        <p class="section-sub">严格区分「在线监测接管效果」与「关闭接管后独立重训策略本体能力」。</p>
+      </div>
+
+      <div class="two-col" style="margin-bottom:1.15rem;">
+        <article class="card stat-highlight">
+          <span class="big-num">60 / 61</span>
+          <p>
+            <strong>失败参考回合报警覆盖率</strong>：原冻结对照含 90 个初态与条件组合（6 分支共 540 计划分支），触觉预测在 61 个失败参考回合中报警 60 次，在 29 个成功参考回合中仅报警 3 次（对比插入适配力规则 55/61 与 1/29）。
+          </p>
+        </article>
+
+        <article class="card stat-highlight">
+          <span class="big-num">4/20 → 15/20</span>
+          <p>
+            <strong>掉落扰动下独立 ACT 完成率提升（20% → 75%）</strong>：两组在相同 20 个配对初态、等总训练预算条件下训练，评估时<strong>完全关闭异常监测与规则接管</strong>，重训 ACT 在 2,000 步窗口内独立完成的回合数显著提升。
+          </p>
+        </article>
+      </div>
+
+      <div class="two-col">
+        <figure class="figure-card">
+          <div class="figure-plate">
+            <img
+              src="/media/research/03-detection-comparison.png"
+              alt="六种执行分支的报警回合数、任务成功与技术错误统计图"
+              loading="lazy"
+              data-lightbox
+            />
+          </div>
+          <figcaption>
+            <strong>FIG. 05 · 六分支检测与接管对照</strong>
+            <span>完整保留 90 个初态组合 × 6 分支结果及技术错误统计，验证触觉预测报警的高覆盖与接管增益（ACT 单独 29/90 → 触觉预测+恢复 69/90）。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <div class="figure-plate">
+            <img
+              src="/media/research/04-retraining-results.png"
+              alt="仅继续训练与加入成功纠错数据的独立 ACT 完成率和重抓完成率对比"
+              loading="lazy"
+              data-lightbox
+            />
+          </div>
+          <figcaption>
+            <strong>FIG. 06 · 独立 ACT 等预算重训结果</strong>
+            <span>关闭监测与规则接管后的独立策略评价：正常条件 12/20 → 18/20，掉落扰动 4/20 → 15/20；另附抓空开发批次重抓插入表现。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Video Theater & Synchronized Comparison -->
+  <section class="section" id="video">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">04 // SIMULATION VIDEO THEATER</p>
+          <h2>闭环报警恢复与独立策略同屏对比</h2>
+        </div>
+        <p class="section-sub">四段视频均由仿真记录逐帧合成，统一使用 8×8 实测触觉热图与固定色阶映射。</p>
+      </div>
+
+      <h3 class="sub-heading" style="margin-bottom:0.75rem;">PART A · 在线触觉预测报警与规则教师恢复采集</h3>
+      <div class="two-col" style="margin-bottom:1.75rem;">
+        <figure class="card video-card wide-sim">
+          <div class="video-head">
+            <h3>掉落报警与规则恢复</h3>
+            <span class="pill pill-amber">4.62s 失触 · 4.78s 报警</span>
+          </div>
+          <video controls playsinline preload="metadata" aria-label="掉落报警与规则恢复">
+            <source src="/media/research/demo-01-drop-recovery.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <span>搬运途中物体掉落，4.62 秒实测失去接触，4.78 秒预测偏离触发报警并由规则控制器完成重抓恢复。</span>
+            <a class="inline-link" href="/media/research/demo-01-drop-recovery.mp4" target="_blank">原视频 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="card video-card wide-sim">
+          <div class="video-head">
+            <h3>抓空报警与规则恢复</h3>
+            <span class="pill pill-amber">2.56s 首次报警</span>
+          </div>
+          <video controls playsinline preload="metadata" aria-label="抓空报警与规则恢复">
+            <source src="/media/research/demo-02-empty-grasp-recovery.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <span>夹爪未成功抓起套筒，2.56 秒实测与预测分离触发首次报警，随后规则控制重新定位抓取。</span>
+            <a class="inline-link" href="/media/research/demo-02-empty-grasp-recovery.mp4" target="_blank">原视频 ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+
+      <h3 class="sub-heading" style="margin-bottom:0.75rem;">PART B · 同一抓空场景独立执行对照（均关闭监测与规则接管）</h3>
+      <div class="sync-bar">
+        <p><strong>同初态并排对比（seed13 / ep0）：</strong>左侧为仅正常数据继续训练的基线 ACT，右侧为加入纠错数据等预算重训的 ACT。</p>
+        <div class="tag-row">
+          <button type="button" class="btn btn-primary" id="sync-play-btn" style="min-height:36px;padding:0.35rem 0.9rem;">
+            ▶ 同步从头播放对比
+          </button>
+          <button type="button" class="btn btn-secondary" id="sync-pause-btn" style="min-height:36px;padding:0.35rem 0.9rem;">
+            ⏸ 同步暂停
+          </button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <figure class="card video-card wide-sim">
+          <div class="video-head">
+            <h3>对照组 · 仅正常数据继续训练</h3>
+            <span class="pill">2,000 步超时失败</span>
+          </div>
+          <video id="cmp-vid-base" controls playsinline preload="metadata" aria-label="仅正常数据继续训练的 ACT">
+            <source src="/media/research/demo-03-baseline-normal-only.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <span>关闭预测监测与规则恢复，基线 ACT 抓空后无法自发纠正，独立执行至 2,000 步超时。</span>
+            <a class="inline-link" href="/media/research/demo-03-baseline-normal-only.mp4" target="_blank">原视频 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure class="card video-card wide-sim" style="border-color:rgba(52,211,153,0.4);">
+          <div class="video-head">
+            <h3>实验组 · 加入纠错数据等预算重训</h3>
+            <span class="pill pill-emerald">第 1,274 步独立完成 ✓</span>
+          </div>
+          <video id="cmp-vid-retrain" controls playsinline preload="metadata" aria-label="纠错数据重训后的 ACT">
+            <source src="/media/research/demo-04-retrained-with-recovery.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <span>同一初态且关闭所有外部接管，重训后的 ACT 策略自主调整姿态重新抓取，并在第 1,274 步独立完成插入任务。</span>
+            <a class="inline-link" href="/media/research/demo-04-retrained-with-recovery.mp4" target="_blank">原视频 ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Additional Diagnostic Figures -->
+  <section class="section" id="evidence-curves">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">05 // DIAGNOSTIC EVIDENCE</p>
+          <h2>掉落恢复关键帧与触觉监测诊断曲线</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <figure class="figure-card">
+          <div class="figure-plate">
+            <img
+              src="/media/research/06-drop-recovery-keyframes.png"
+              alt="持物、首报、重抓、松爪后验收的四帧连贯证据"
+              loading="lazy"
+              data-lightbox
+            />
+          </div>
+          <figcaption>
+            <strong>FIG. 07 · 掉落恢复四阶段关键帧</strong>
+            <span>完整记录持物搬运、触觉首次报警、规则重新抓取与松爪后插入验收四帧连贯状态。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <div class="figure-plate">
+            <img
+              src="/media/research/07-tactile-monitoring-curves.png"
+              alt="抓空与掉落场景下的预测接触概率、接触偏离累积与力诊断曲线"
+              loading="lazy"
+              data-lightbox
+            />
+          </div>
+          <figcaption>
+            <strong>FIG. 08 · 触觉预测偏离与力诊断曲线</strong>
+            <span>对比抓空与掉落两类异常下的预测接触、偏离累积响应与接触力诊断输出。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · Real-World Workbench Progress -->
+  <section class="section" id="hardware">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">06 // REAL-WORLD HARDWARE WORKBENCH</p>
+          <h2>VX300s 视觉触觉真机工作台进展</h2>
+        </div>
+        <p class="section-sub">从仿真走向真实物理平台：已完成双相机标定定位、MoveIt 2 规则抓放与触觉阵列实时显示。</p>
+      </div>
+
+      <figure class="figure-card" style="margin-bottom:1.25rem;">
+        <div class="figure-plate">
+          <img
+            src="/media/research/05-real-workbench.png"
+            alt="VX300s 真实工作台、桌边 D455 图像、腕部 C922 图像和实体 12x32 触觉阵列热图"
+            loading="lazy"
+            data-lightbox
+          />
+        </div>
+        <figcaption>
+          <strong>FIG. 09 · VX300s 真机平台与多模态观测总览</strong>
+          <span>现场记录已确认两轮规则抓放并回位流程，以及 12×32 实体触觉阵列的按压/松开实时热图响应。真机端到端触觉报警与恢复闭环正在持续推进验证中。</span>
+        </figcaption>
+      </figure>
+
+      <div class="two-col">
+        <figure class="figure-card">
+          <div class="figure-plate dark-figure-plate">
+            <img
+              src="/media/research/real-ui.webp"
+              alt="双相机抓取工作台实时操作界面，呈现 D455 全局视角、C922 腕部近景、AprilTag 标定与 ROS 2 MoveIt 2 连接状态"
+              loading="lazy"
+              data-lightbox
+            />
+          </div>
+          <figcaption>
+            <strong>FIG. 10 · 双相机抓取工作台实时控制与观测界面</strong>
+            <span>自研真机采集与调度工作台：同步显示 D455 桌边全局视角与 C922 腕部近景、ROS 2 话题与 MoveIt 2 规划状态及运行回执（点击高清放大）。</span>
+          </figcaption>
+        </figure>
+
+        <figure class="figure-card">
+          <div class="figure-plate dark-figure-plate">
+            <img
+              src="/media/research/real-grasp.webp"
+              alt="VX300s 实体机械臂夹爪精准夹持桌面黄色目标物，右上方可见桌边 D455 相机"
+              loading="lazy"
+              data-lightbox
+            />
+          </div>
+          <figcaption>
+            <strong>FIG. 11 · VX300s 实体机械臂真机抓取实拍</strong>
+            <span>真机台架实拍：VX300s 机械臂在桌边 RealSense D455 与腕部相机引导下完成对黄色目标方块的对齐夹持与规则抓放验证。</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Codebase & Engineering Scope -->
+  <section class="section" id="work">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">07 // IMPLEMENTATION MODULES</p>
+          <h2>对应算法与真机工程模块</h2>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <article class="card method-card">
+          <div class="method-card-head">
+            <h3>act-main · 算法与仿真评测框架</h3>
+            <span class="pill pill-accent">PyTorch · MuJoCo</span>
+          </div>
+          <p>
+            搭建视觉-触觉 Fusion16 执行策略，训练冻结正常触觉预测器，实现 540 计划分支的检测对照框架、规则恢复接管与完整纠错轨迹采集流水线，以及等预算 ACT 重训与关闭接管的独立评价脚本。
+          </p>
+        </article>
+
+        <article class="card method-card">
+          <div class="method-card-head">
+            <h3>interbotix_ws · ROS 2 视觉触觉真机工作台</h3>
+            <span class="pill pill-amber">ROS 2 · MoveIt 2 · VX300s</span>
+          </div>
+          <p>
+            搭建基于 VX300s 的 ROS 2 / MoveIt 2 抓取工作台，接入桌边 RealSense D455 与腕部 C922 双相机及基于 Tag 的双目定位，集成 12×32 柔性触觉阵列实时热图采集界面，验证规则抓放与回位流程。
+          </p>
+        </article>
+      </div>
+
+      <div class="hero-actions" style="margin-top:1.75rem;">
+        <a class="btn btn-primary" href="/projects/pepper-robot/">下一个系统：SYS-02 辣椒采摘机器人 ↗</a>
+        <a class="btn btn-secondary" href="/#research">← 返回个人主页</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (() => {
+    const v1 = document.getElementById('cmp-vid-base');
+    const v2 = document.getElementById('cmp-vid-retrain');
+    const playBtn = document.getElementById('sync-play-btn');
+    const pauseBtn = document.getElementById('sync-pause-btn');
+
+    playBtn?.addEventListener('click', () => {
+      if (v1 instanceof HTMLVideoElement && v2 instanceof HTMLVideoElement) {
+        v1.currentTime = 0;
+        v2.currentTime = 0;
+        v1.play().catch(() => {});
+        v2.play().catch(() => {});
+      }
+    });
+
+    pauseBtn?.addEventListener('click', () => {
+      if (v1 instanceof HTMLVideoElement) v1.pause();
+      if (v2 instanceof HTMLVideoElement) v2.pause();
+    });
+  })();
+</script>
