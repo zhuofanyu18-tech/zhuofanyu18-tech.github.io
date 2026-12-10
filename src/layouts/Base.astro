@@ -9,12 +9,12 @@ const {
 } = Astro.props;
 ---
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#05080d" />
+    <meta name="theme-color" content="#eef3f9" />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +26,7 @@ const {
       (() => {
         try {
           const saved = localStorage.getItem('zy-theme');
-          const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'light';
           document.documentElement.setAttribute('data-theme', theme);
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute('content', theme === 'light' ? '#eef3f9' : '#05080d');
