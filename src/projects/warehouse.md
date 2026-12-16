@@ -1,29 +1,30 @@
 ---
 order: 2
 code: SYS-03
-title: ROS 2 仓储移动操作仿真（大模型驱动抓放系统）
-enTitle: Local-LLM-Driven Mobile Manipulation System in Simulated Warehouse
+title: ROS 2 仓储搬运仿真（节点通信与多件调度）
+enTitle: ROS 2 Warehouse Mobile Manipulation with Multi-Item Task Scheduling
 role: 队长 · 省赛第一 → AIC 全国一等奖
 period: 2025.07 – 2025.12
-platform: Gazebo / ROS 2 / Nav2 / Local LLM / Foxglove
+platform: Gazebo / ROS 2 / Nav2 / Foxglove
 status: 省赛第一 · 国赛一等奖
-summary: 先完成 2025 年暑期中国高校机器人大赛 ROS 2 仿真赛项目（获江苏省第一名），随后沿同一赛题迭代参加 AIC 大模型技术创新赛：基于 llama.cpp 本地部署量化 Qwen2.5-Coder 0.5B 解析自然语言任务，串联 ROS 2 逐件任务调度队列、Nav2 自主导航、自适应 PID + MRAC 视觉对准与机械臂连续抓放。
+summary: 我从 2025 年 3 月开始系统学习 ROS 2，暑假参加中国高校机器人大赛 ROS 2 仿真赛，随后在同一套系统上迭代参加 AIC 国赛。我主要负责设计各个节点之间的通信和逐件搬运流程，让导航、视觉对准和机械臂抓放按完成回执顺序执行。Qwen 只负责把文字指令解析成货物颜色、数量和目标库区。
 result: 同一赛题连续获 2025 暑期中国高校机器人大赛 ROS 2 仿真赛江苏省第一名与 2025.12 第七届 AIC 全国总决赛一等奖（全国第六名）。
 cover: /media/aic-warehouse.webp
 coverAlt: Gazebo、RViz2 导航地图与 Foxglove 自然语言指令交互同屏高清运行视图
 pipeline:
-  - 自然语言指令 (/chat)
-  - Qwen2.5-Coder → JSON 队列
-  - Nav2 (AMCL / A* / MPPI)
-  - HSV + 双通道自适应 PID 对准
-  - 轨迹抓放 + 状态反馈循环
+  - 文字指令解析为任务参数
+  - ROS 2 调度节点逐件派发
+  - Nav2 导航到抓取点
+  - 视觉对准与机械臂抓取
+  - 送往目标库区并放置
+  - 回传完成状态并派发下一件
 stack:
   - ROS 2
-  - llama.cpp & Qwen2.5-Coder
   - Nav2 (AMCL / A* / MPPI)
   - OpenCV HSV + MRAC PID
   - Gazebo & LinkAttacher
   - Foxglove
+  - llama.cpp / Qwen2.5-Coder（文字指令解析）
 repos: []
 demoHeading: Gazebo 端到端双任务并排完整演示
 demos:
@@ -37,9 +38,11 @@ demos:
     caption: 4:54 独立任务测试：验证多组合自然语言指令下的跨仓位调度、Nav2 路径重规划与稳定完成闭环。
 ---
 
-## 01 整体多节点智能交互与闭环控制流程
+## 01 ROS 2 节点通信与搬运流程
 
-面向智能仓储基地多目标分拣搬运赛题，机器人需接收操作员的自然语言指令（包含目标颜色、数量与目的库区），在包含静态货架与**动态移动障碍物**的仓储地图中完成定位、抓取、避障搬运与放置。作为团队队长，本人主要负责 **9 节点 ROS 2 事件驱动架构**与 **4 行命令启动流程**（`mybot bringup` → `rosbridge/foxglove` → `llama-server` → `bringup` 业务节点）的开发与联调。
+作为队长，我主要负责把导航、视觉对准、机械臂抓取和库区放置接成一套能连续搬运的系统。我给各阶段定义了 ROS 2 话题和完成回执，并通过 Nav2 Action 发送导航目标、接收导航结果。调度节点把批量指令拆成单件任务，通过 `/nav_catch` 派发。货物放下后，放置节点通过 `/status` 回传 `PUBLISH_NEXT`，调度节点收到回执后更新搬运计数，再派发下一件。
+
+AIC 版本里的 Qwen 只处理文字，把操作员的指令转成包含货物颜色、数量和目标库区的 JSON。相机图像由 OpenCV 节点处理，底盘和机械臂动作由导航、视觉控制和轨迹执行节点生成。
 
 <figure class="arch-diagram">
   <div class="arch-diagram-stage">
@@ -107,5 +110,5 @@ demos:
 
 ## 05 成果验证与两阶段推进轨迹
 
-- **同一赛题持续迭代**：2025 年暑期先基于 ROS 2 / Nav2 / Gazebo 完成仓储搬运仿真原型，获**2025 中国高校机器人大赛 ROS 2 仿真赛江苏省第一名**（仅设省赛）；随后沿同一赛题补充本地大模型指令解析、任务反馈队列、自适应 PID + MRAC 视觉对准与动态避障，在两套不同指令组合下均稳定完成连续 5 件货物全流程搬运（全片约 4 分 40 秒），获**第七届全球校园人工智能算法精英大赛（大模型技术创新赛）全国总决赛一等奖（全国第六名）**（2025.12）。
-- **开源复用边界**：底盘基础仿真模型、Nav2 导航框架、Qwen 预训练量化权重及 Gazebo `LinkAttacher` 均基于开源生态二次集成与参数调试，本人工作重点在于多节点事件调度架构、Nav2/MPPI 参数调优、双阶段视觉对准控制节点开发与端到端联调。
+- 2025 年暑期，我用 ROS 2、Nav2 和 Gazebo 完成仓储搬运仿真原型，获**中国高校机器人大赛 ROS 2 仿真赛江苏省第一名**（仅设省赛）。随后继续完善同一赛题的逐件调度、视觉对准和动态避障，并加入文字指令入口。
+- 在 AIC 版本的两组演示中，机器人按不同颜色和库区组合分别完成了 5 件货物的连续搬运。项目获**第七届全球校园人工智能算法精英大赛（大模型技术创新赛）全国总决赛一等奖（全国第六名）**（2025.12）。

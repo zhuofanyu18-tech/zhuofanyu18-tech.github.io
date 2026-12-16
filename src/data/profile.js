@@ -45,7 +45,7 @@ export const profile = {
     summary:
       '我是于卓凡，江南大学机械工程本科生。2024 年 6 月由纺织工程转入机械工程，在 2024–2025 学年取得专业绩点 3.96、绩点与综测双第一并获国家奖学金，目前累计专业排名 5 / 284（前 1.8%）。',
     motivation:
-      '本科阶段我做得比较多的是偏动手和系统联调的工作：早期从 STM32 底盘、电机驱动、PCB 设计和 FreeRTOS/micro-ROS 固件起步；之后在 Linux / ROS 2 环境下做过 SLAM 建图导航、视觉三维定位和 MoveIt 2 机械臂抓取；近期也在尝试把柔性触觉传感器和 ACT 模仿学习结合起来，做抓空、掉落异常检测与恢复的仿真及真机实验。',
+      '本科阶段，我先从 STM32 底盘和电机控制做起，之后在 Linux / ROS 2 环境下开发仓储搬运仿真系统。做辣椒采摘机器人时，我负责 ESP32-S3 底盘硬件和固件，也参与视觉定位、机械臂抓取与导航的真机联调。近期我在尝试把柔性触觉传感器和 ACT 模仿学习结合起来，做抓空、掉落异常检测与恢复的仿真及真机实验。',
     trajectory: [
       {
         step: 'T01',
@@ -68,9 +68,9 @@ export const profile = {
       {
         step: 'T03',
         period: '2025.01 – 2025.08',
-        stage: 'ROS 生态起步',
+        stage: '电机与传感器控制',
         title: '绿植养护机器人',
-        work: '负责步进电机控制和自动养护方案的实现，使用 ROS 管理花卉养殖数据，并在项目实践中系统学习 YOLO 与 ROS 2。',
+        work: '负责花卉平台和养护外设的控制。通过串口或 CAN 向张大头步进电机下发指令，带动平台旋转，并负责 LED 控制和温湿度数据采集。',
         awards: [{ text: '2025.08.27 · 第八届中国高校智能机器人创意大赛全国二等奖', style: 'accent' }],
         refCode: 'EXP-02',
         refHref: '#supporting',
@@ -80,16 +80,16 @@ export const profile = {
         period: '2025.03 – 2025.05',
         stage: '力学与仿真校核',
         title: '先进成图大赛轻量化设计',
-        work: '围绕机器人/机械轮架结构开展拓扑轻量化设计与有限元强度校核，将力学理论落实到结构优化设计中。',
+        work: '使用 Altair Inspire 对挖掘机动臂和滑动平台连接架分别做拓扑优化，并用有限元分析校核轻量化方案。',
         awards: [{ text: '2025.05.24 · 江苏省第五届先进成图大赛（轻量化设计与 AI 应用）省三', style: 'default' }],
       },
       {
         step: 'T05',
         period: '2025.07 – 2025.12',
-        stage: '同一赛题持续迭代',
+        stage: 'ROS 2 节点通信与任务调度',
         highlight: 'gold',
         title: 'ROS 2 仓储移动操作仿真（省赛 → AIC 国赛）',
-        work: '暑假先完成 2025 中国高校机器人大赛 ROS 2 仿真赛项目，随后沿同一赛题继续迭代参加 AIC，在 Gazebo / ROS 2 中打通本地 Qwen 指令解析、Nav2 导航、视觉对准与机械臂连续抓放流程。',
+        work: '2025 年 3 月开始系统学习 ROS 2，暑假参加中国高校机器人大赛 ROS 2 仿真赛，随后继续完善同一套系统参加 AIC 国赛。我主要负责节点通信和搬运流程设计，用任务队列和完成回执串起导航、视觉对准和机械臂抓放。Qwen 只负责把文字指令转成货物颜色、数量和目标库区。',
         awards: [
           { text: '2025 暑期 · 2025 中国高校机器人大赛 ROS 2 仿真赛江苏省第一名', style: 'accent' },
           { text: '2025.12 · 第七届 AIC 大模型技术创新赛全国总决赛一等奖（全国第六名）', style: 'gold' },
@@ -103,7 +103,7 @@ export const profile = {
         stage: '软硬件真机联调',
         highlight: 'gold',
         title: '辣椒采摘机器人（国家级大创负责人）',
-        work: '负责除机械结构外的主要软硬件开发：ESP32-S3 底盘 PCB 与 FreeRTOS/micro-ROS 固件、自建果体/果柄数据集与 RGB-D 三维定位、MoveIt 2 抓放、EKF/RTAB-Map 建图导航及户外 ACT 抓取。',
+        work: '我负责设计 ESP32-S3 底盘 PCB，用 FreeRTOS 把四轮 PID 调速和通信放在独立任务中。底盘通过串口 micro-ROS 接收上位机速度指令，回传轮式里程计和 IMU 数据。我还做了果体与果柄的视觉定位、机械臂抓取和建图导航联调。',
         awards: [
           { text: '2026.05 · 第七届“村田杯”创新大赛新锐启航奖', style: 'emerald' },
           { text: '2026.07 · 第 28 届中国机器人及人工智能大赛国三', style: 'default' },
@@ -201,10 +201,10 @@ export const profile = {
       period: '2025.01 – 2025.08',
       title: '基于物联网的嵌入式绿植养护机器人',
       summary:
-        '负责步进电机控制和自动养护方案的实现，使用 ROS 管理花卉养殖数据，并在项目中系统学习 YOLO 和 ROS 2，完成追光、自动浇水与手机端状态监控闭环，获第八届中国高校智能机器人创意大赛全国二等奖。',
+        '我负责旋转花卉平台的嵌入式控制，通过串口或 CAN 向张大头步进电机发送运动指令，并接入 LED 和温湿度传感器，实现灯光控制和环境数据采集。项目获第八届中国高校智能机器人创意大赛全国二等奖。',
       image: '/media/exp-plant-robot.webp',
       imageAlt: '嵌入式绿植养护机器人三层旋转养护架实物与物联网手机监控端同屏展示',
-      stack: ['步进电机控制', 'ROS / ROS 2', 'YOLO', 'STM32 & Jetson Nano'],
+      stack: ['步进电机控制', '串口 / CAN', 'LED 控制', '温湿度采集'],
       links: [],
     },
     {
@@ -259,13 +259,13 @@ export const profile = {
     },
     {
       id: 'CAP-03',
-      domain: '机器视觉、标定与工具链集成',
-      en: 'Vision, Calibration & Local LLM Tooling',
-      skills: ['自建 YOLO 数据集与推理部署', 'RealSense RGB-D 三维坐标解算', 'AprilTag 双相机标定定位', 'OpenCV HSV + PID 视觉对准', 'llama.cpp / 本地 Qwen 接口调用'],
+      domain: '机器视觉、标定与定位',
+      en: 'Computer Vision, Calibration & Localization',
+      skills: ['自建 YOLO 数据集与推理部署', 'RealSense RGB-D 三维坐标解算', 'AprilTag 双相机标定定位', 'OpenCV HSV + PID 视觉对准'],
       evidence: [
         { code: 'SYS-01', label: '双相机 Tag 定位', href: '/research/tactile-recovery/' },
         { code: 'SYS-02', label: 'RGB-D 果体/果柄 3D 定位', href: '/projects/pepper-robot/' },
-        { code: 'SYS-03', label: 'Qwen 指令解析与视觉对准', href: '/projects/warehouse/' },
+        { code: 'SYS-03', label: '仓储搬运双阶段视觉对准', href: '/projects/warehouse/' },
       ],
     },
     {
@@ -387,7 +387,7 @@ export const profile = {
       level: '江苏省三等奖',
       tier: 'bronze',
       title: '江苏省第五届先进成图大赛（机械类轻量化设计与 AI 应用赛道）',
-      role: '轮架轻量化设计与校核',
+      role: '挖掘机动臂与滑动平台连接架轻量化',
       year: '2025.05',
       refCode: 'T04',
       refHref: '#about',

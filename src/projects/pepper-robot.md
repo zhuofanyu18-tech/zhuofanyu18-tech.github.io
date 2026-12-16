@@ -7,7 +7,7 @@ role: 国家级大创负责人
 period: 2025.10 – 2026.07
 platform: 真机软硬件系统 · Linux / ROS 2 Humble + ESP32-S3
 status: 国家级大创 · 真机联调
-summary: 国家级大学生创新创业训练计划项目。本人负责除机械结构外的主要软硬件开发与联调：设计 ESP32-S3 底盘 PCB 与 FreeRTOS/micro-ROS 固件，自建辣椒果体/果柄数据集并打通 RGB-D 三维坐标解算、MoveIt 2 真机抓放、多传感器 SLAM 建图导航，以及遥操作采集与户外 ACT 抓取实验。
+summary: 作为国家级大创项目负责人，我设计了 ESP32-S3 底盘控制板和四轮 PID 调速固件。固件用 FreeRTOS 分开运行电机控制和通信任务，通过串口 micro-ROS 接收上位机速度指令，回传轮式里程计和 IMU 数据。我还负责果体与果柄的 RGB-D 定位、MoveIt 2 抓取和建图导航联调，并开展了户外 ACT 抓取实验。
 result: 获过程装备全国一等奖、中国机器人及人工智能大赛全国三等奖及第七届“村田杯”创新大赛新锐启航奖。
 cover: /media/pepper-project.webp
 coverAlt: 辣椒采摘机械臂末端靠近温室辣椒植株进行定位与抓取
@@ -106,7 +106,7 @@ demoGroups:
 
 ## 03 底层电控硬件、整机方案与户外实拍
 
-- **底盘 PCB 与嵌入式固件（`starbot_esp32_motion`）**：自主设计 ESP32-S3 四轮底盘控制 PCB；基于 PlatformIO 与 FreeRTOS 编写多任务固件，利用硬件 PCNT 计数器读取四轮霍尔编码器实现四轮速度 PID 闭环与轮式里程计解算，通过串口 micro-ROS 订阅 `/cmd_vel` 并回传 `/wheel_odom` 与 `/imu`，具备 Agent 断线自动重连能力。
+- **底盘 PCB 与固件（`starbot_esp32_motion`）**。我设计了 ESP32-S3 底盘控制板的原理图和 PCB，并编写了四轮调速固件。FreeRTOS 控制任务读取四路霍尔编码器，用实测轮速做 PID 调速，同时计算轮式里程计。通信在独立任务中运行，通过串口 micro-ROS 接入上位机的 ROS 2，订阅 `/cmd_vel` 接收底盘速度指令，发布 `/wheel_odom` 和 `/imu` 供上位机做定位与导航。
 - **机械臂规划与底层驱动（`StarArm_MoveIt2`）**：编写基于 1 Mbaud 串口总线舵机的 `ros2_control` 硬件接口（`StarArmHardwareInterface`），接入 MoveIt 2 完成从三维目标坐标到碰撞避让轨迹规划与执行的全流程控制。
 - **多传感器融合与建图导航（`RTAB-MAP_Car`）**：以 EKF 融合轮式里程计与 IMU 偏航角，结合二维激光雷达与 RGB-D 接入 RTAB-Map 完成室内建图与自主导航验证。
 
