@@ -456,7 +456,7 @@ const paper = profile.featuredPaper;
               <span class="pill">{item.tag}</span>
             </div>
             {item.image && (
-              <div class:list={['support-thumb', item.isCad ? 'cad-thumb' : '']}>
+              <div class:list={['support-thumb', { 'cad-thumb': item.isCad, 'photo-contain': item.containImage }]}>
                 <img src={item.image} alt={item.imageAlt} loading="lazy" data-lightbox />
               </div>
             )}

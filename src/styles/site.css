@@ -1575,8 +1575,12 @@ img[data-lightbox] {
   background-size: 20px 20px;
   padding: 0.6rem;
 }
-.support-thumb.cad-thumb img {
+.support-thumb.cad-thumb img,
+.support-thumb.photo-contain img {
   object-fit: contain;
+}
+.support-thumb.photo-contain {
+  background-color: var(--plate-bg);
 }
 .support-thumb img {
   width: 100%;
@@ -1695,9 +1699,12 @@ img[data-lightbox] {
    ========================================================================== */
 .edu-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   align-items: stretch;
+}
+.edu-grid:has(.awards-deck-card.is-expanded) {
+  align-items: start;
 }
 
 .edu-card,
@@ -1713,11 +1720,6 @@ img[data-lightbox] {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  height: 100%;
-  max-height: 610px;
-}
-.awards-deck-card.is-expanded {
-  max-height: none;
 }
 .awards-deck-head {
   display: flex;
@@ -1775,6 +1777,11 @@ img[data-lightbox] {
   -webkit-mask-image: none;
   mask-image: none;
   padding-bottom: 0.2rem;
+}
+@media (width > 1020px) {
+  .awards-deck-card:not(.is-expanded) .awards-viewport {
+    contain: size;
+  }
 }
 .awards-list {
   display: grid;
@@ -2567,6 +2574,9 @@ img[data-lightbox] {
   .system-media {
     border-right: 0;
     border-bottom: 1px solid var(--border);
+  }
+  .awards-deck-card:not(.is-expanded) .awards-viewport {
+    max-height: 430px;
   }
   .kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));

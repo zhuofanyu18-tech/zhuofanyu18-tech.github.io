@@ -30,7 +30,7 @@ export const profile = {
   specSheet: [
     { key: 'SCHOOL', label: '就读院校', value: '江南大学（211 / 双一流）' },
     { key: 'MAJOR', label: '本科专业', value: '机械工程（2024.06 转专业）' },
-    { key: 'GPA', label: '学业绩点', value: '3.82 / 4.00（24–25: 3.96）' },
+    { key: 'GPA', label: '学业绩点', value: '3.82 / 4.00' },
     { key: 'RANK', label: '专业排名', value: '5 / 284 · Top 1.8%' },
     { key: 'HONOR', label: '最高荣誉', value: '国家奖学金（2024–2025）' },
     { key: 'LANG', label: '英语水平', value: 'CET-6 451 分' },
@@ -89,7 +89,7 @@ export const profile = {
         stage: 'ROS 2 节点通信与任务调度',
         highlight: 'gold',
         title: 'ROS 2 仓储移动操作仿真（省赛 → AIC 国赛）',
-        work: '2025 年 3 月开始系统学习 ROS 2，暑假参加中国高校机器人大赛 ROS 2 仿真赛，随后继续完善同一套系统参加 AIC 国赛。我主要负责节点通信和搬运流程设计，用任务队列和完成回执串起导航、视觉对准和机械臂抓放。Qwen 只负责把文字指令转成货物颜色、数量和目标库区。',
+        work: '2025 年 3 月开始系统学习 ROS 2，暑假参加 ROS 2 仿真赛，随后用同一套系统参加 AIC 国赛。队友在代码里设定了机械臂的几组固定关节位置，我编写其余项目业务代码，用 ROS 2 把文字指令解析、逐件派发、Nav2 导航、分段 PID 对准和机械臂抓放接起来，并完成仿真联调。',
         awards: [
           { text: '2025 暑期 · 2025 中国高校机器人大赛 ROS 2 仿真赛江苏省第一名', style: 'accent' },
           { text: '2025.12 · 第七届 AIC 大模型技术创新赛全国总决赛一等奖（全国第六名）', style: 'gold' },
@@ -214,8 +214,9 @@ export const profile = {
       title: '智能巡航分类机器人（垃圾回收小车）',
       summary:
         '早期机器人底盘硬件与嵌入式实战项目：负责小车底盘搭建与控制，使用 STM32、TB6612 电机驱动和 GPS 模块，后期接入激光雷达与上位机系统，获第 27 届中国机器人及人工智能大赛全国总决赛三等奖。',
-      image: '/media/exp-trash-car.webp',
-      imageAlt: '智能巡航分类机器人（垃圾回收小车）四轮铝型材底盘、清扫机构与 STM32 控制电路实拍',
+      image: '/media/exp-trash-car-hallway.webp',
+      imageAlt: '智能巡航分类机器人在室内走廊的测试照片，经 AI 清晰化处理',
+      containImage: true,
       stack: ['STM32', 'TB6612', 'GPS', '激光雷达 & 上位机'],
       links: [],
     },
@@ -315,7 +316,7 @@ export const profile = {
       level: '全国总决赛一等奖（全国第六）',
       tier: 'gold',
       title: '第七届全球校园人工智能算法精英大赛（大模型技术创新赛）',
-      role: '队长（沿 ROS 2 仿真赛题持续迭代）',
+      role: '队长 · 项目代码开发与系统联调',
       year: '2025.12',
       refCode: 'SYS-03',
       refHref: '/projects/warehouse/',
