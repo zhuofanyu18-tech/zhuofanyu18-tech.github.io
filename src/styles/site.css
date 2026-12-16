@@ -2255,6 +2255,7 @@ img[data-lightbox] {
 /* Markdown Prose on Case Study Pages */
 .prose-body {
   max-width: 960px;
+  margin-inline: auto;
   display: grid;
   gap: 1rem;
 }
