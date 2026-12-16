@@ -132,24 +132,24 @@ const paper = profile.featuredPaper;
     </div>
   </section>
 
-  <!-- SEC.01 · ABOUT & RESEARCH QUESTIONS -->
+  <!-- SEC.01 · ABOUT & TIMELINE -->
   <section class="section" id="about" data-spy="about" aria-labelledby="about-title">
     <div class="shell">
       <div class="section-head reveal">
         <div>
-          <p class="section-kicker">SEC. 01 // ABOUT & RESEARCH QUESTIONS</p>
-          <h2 id="about-title">关于我与研究问题</h2>
+          <p class="section-kicker">SEC. 01 // ABOUT &amp; EXPERIENCE TIMELINE</p>
+          <h2 id="about-title">关于我与实践经历</h2>
         </div>
-        <p class="section-sub">从跨专业夯实数理与底层硬件起步，沿着真机系统痛点走向视觉触觉模仿学习。</p>
+        <p class="section-sub">按时间线记录本科阶段在专业课学习、嵌入式硬件、Linux/ROS 2 开发与模仿学习实验中的实际工作。</p>
       </div>
 
       <div class="card about-prose-wide reveal">
         <div>
-          <h3>个人定位 · 兼备科研深度与真机落地能力</h3>
+          <h3>基本情况 · 学业背景</h3>
           <p>{profile.about.summary}</p>
         </div>
         <div>
-          <h3>研究演进 · 从底层电控走向视觉触觉学习</h3>
+          <h3>实践经历 · 我实际做过什么</h3>
           <p>{profile.about.motivation}</p>
         </div>
       </div>
@@ -157,9 +157,9 @@ const paper = profile.featuredPaper;
       <div class="card tech-frame roadmap-panel reveal">
         <div class="roadmap-header">
           <div>
-            <h3>工程实践与科研演进时间线（2024.06 – 至今）</h3>
+            <h3>工程实践与科研时间线（2024.06 – 至今）</h3>
             <p style="font-size:0.83rem;color:var(--muted);margin-top:0.15rem;">
-              按时间顺序完整呈现从 STM32 底盘 → ROS/ROS 2 仿真（省赛第一到 AIC 国一）→ 国家级大创全栈真机 → 视觉触觉 ACT 独立论文的技术跃迁。
+              按时间顺序记录从 STM32 底盘、ROS/ROS 2 仿真与大创真机联调，到近期视觉触觉 ACT 独立实验的推进过程。
             </p>
           </div>
           <span class="mono pill pill-amber">T01 → T08 · CHRONOLOGICAL</span>
@@ -312,7 +312,7 @@ const paper = profile.featuredPaper;
       </article>
 
       <div class="research-pillars-wrap">
-        <p class="sub-heading" style="margin-bottom:0.75rem;">CORE RESEARCH PILLARS // 论文三大核心科学问题</p>
+        <p class="sub-heading" style="margin-bottom:0.75rem;">PROJECT BREAKDOWN // 课题目前推进的三个具体部分</p>
         <div class="rq-grid">
           {profile.researchQuestions.map((rq, idx) => (
             <article class:list={['card card-interactive rq-card reveal', idx === 1 ? 'reveal-delay-1' : idx === 2 ? 'reveal-delay-2' : '']}>
@@ -335,9 +335,9 @@ const paper = profile.featuredPaper;
       <div class="section-head reveal">
         <div>
           <p class="section-kicker">SEC. 03 // SELECTED ROBOTICS SYSTEMS</p>
-          <h2 id="projects-title">核心机器人工程系统</h2>
+          <h2 id="projects-title">主要机器人与系统项目</h2>
         </div>
-        <p class="section-sub">覆盖从底层 PCB/ESP32 固件、ROS 2 / MoveIt 2 真机联调到大模型任务编排的完整闭环案例。</p>
+        <p class="section-sub">涵盖底层 PCB 与 ESP32 固件开发、Linux/ROS 2 与 MoveIt 2 真机联调，以及仿真任务编排实践。</p>
       </div>
 
       <div class="systems-grid">
@@ -483,10 +483,10 @@ const paper = profile.featuredPaper;
     <div class="shell">
       <div class="section-head reveal">
         <div>
-          <p class="section-kicker">SEC. 05 // CAPABILITY TRACEABILITY MATRIX (BOM)</p>
-          <h2 id="capabilities-title">机器人全栈能力与项目溯源矩阵</h2>
+          <p class="section-kicker">SEC. 05 // TECH STACK &amp; PROJECT MAPPING</p>
+          <h2 id="capabilities-title">技术栈与项目对应记录</h2>
         </div>
-        <p class="section-sub">拒绝主观技能百分比进度条——每一项技术栈均直接锚定可核验的真实科研与工程系统。</p>
+        <p class="section-sub">按方向整理实际使用过的软硬件工具与开发模块，每一项均对应到具体实践项目。</p>
       </div>
 
       <div class="bom-grid">
@@ -631,7 +631,7 @@ const paper = profile.featuredPaper;
           <p class="section-kicker">SEC. 07 // CONTACT & COLLABORATION</p>
           <h2 id="contact-title">欢迎导师与同行联系交流</h2>
           <p>
-            我正在准备 2027 级保研（推免）申请，重点关注<strong>机器人学习（Imitation Learning / VLA）、视觉触觉灵巧操作、以及移动操作与运动控制</strong>方向。如需获取论文初稿、完整演示录像、成绩单或探讨科研合作，欢迎随时邮件或电话联系。
+            我正在准备 2027 级保研（推免）申请，对<strong>嵌入式与底层硬件开发、Linux / ROS 2 机器人系统、感知与运动控制、以及机器人操作与学习</strong>相关课题组都很感兴趣，愿意从具体的工程搭建、真机调试与实验工作踏实做起。如需获取简历、成绩单或项目资料，欢迎随时邮件或电话联系。
           </p>
           <div class="hero-actions" style="margin-top:1.15rem;">
             <a class="btn btn-primary" href={profile.cvUrl} target="_blank" rel="noopener noreferrer">

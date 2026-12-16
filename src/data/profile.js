@@ -2,17 +2,17 @@ export const profile = {
   name: '于卓凡',
   enName: 'Zhuofan Yu',
   monogram: 'Z/Y',
-  title: '于卓凡 Zhuofan Yu｜机器人学习与具身智能',
+  title: '于卓凡 Zhuofan Yu｜嵌入式开发、Linux/ROS 2 与机器人系统',
   description:
-    '于卓凡，江南大学机械工程本科生（GPA 3.82/4.00，专业排名 5/284，国家奖学金）。研究方向为视觉触觉机器人模仿学习、接触密集操作异常恢复与 ROS 2 全栈真机系统。',
-  eyebrow: 'PHYSICAL AI · TACTILE MANIPULATION · ROS 2 SYSTEMS',
-  headline: '机器人感知、控制与具身学习',
+    '于卓凡，江南大学机械工程本科生（GPA 3.82/4.00，专业排名 5/284，国家奖学金）。主要实践方向包括 STM32/ESP32 嵌入式硬件与固件、Linux/ROS 2 机器人系统联调、视觉定位与机械臂控制，以及视觉触觉 ACT 模仿学习实验。',
+  eyebrow: 'EMBEDDED SYSTEMS · LINUX / ROS 2 · ROBOTICS & LEARNING',
+  headline: '嵌入式硬件、Linux/ROS 2 与机器人系统实践',
   subheadline:
-    '从自研 ESP32-S3 底盘 PCB、MoveIt 2 / SLAM 真机联调，到视觉触觉模仿学习异常检测与策略改进——构建可验证的物理机器人闭环。',
+    '本科阶段主要围绕 STM32/ESP32 底层硬件与固件、Linux/ROS 2 机器人系统联调、视觉定位与机械臂控制开展实践，近期也在独立做基于触觉的 ACT 模仿学习实验。',
   affiliation: '江南大学（国家“双一流” / 211 工程）',
   department: '机械工程 · 本科在读（2023.09 – 2028.07）',
   location: '江苏 · 无锡（籍贯 河南洛阳）',
-  statusBadge: '2027 推免 / 保研申请中 · 寻求机器人学习与操作方向课题组',
+  statusBadge: '江南大学机械工程本科 · 2027 保研申请中',
   photo: '/media/profile-life.webp',
   cvUrl: '/media/zhuofan-yu-cv.pdf',
   contact: {
@@ -22,30 +22,30 @@ export const profile = {
     githubHandle: 'zhuofanyu18-tech',
   },
   tags: [
-    'Tactile Imitation Learning (ACT)',
-    'Contact-Rich Manipulation',
-    'ROS 2 / MoveIt 2 / Nav2',
-    'Embedded Control & PCB',
+    'Embedded C/C++ & PCB',
+    'Linux / ROS 2 / MoveIt 2',
+    'SLAM & 视觉定位',
+    '触觉 ACT 模仿学习',
   ],
   specSheet: [
     { key: 'SCHOOL', label: '就读院校', value: '江南大学（211 / 双一流）' },
     { key: 'MAJOR', label: '本科专业', value: '机械工程（2024.06 转专业）' },
-    { key: 'GPA', label: '学业绩点', value: '3.82 / 4.00（大二 3.89）' },
+    { key: 'GPA', label: '学业绩点', value: '3.82 / 4.00（24–25: 3.96）' },
     { key: 'RANK', label: '专业排名', value: '5 / 284 · Top 1.8%' },
     { key: 'HONOR', label: '最高荣誉', value: '国家奖学金（2024–2025）' },
     { key: 'LANG', label: '英语水平', value: 'CET-6 451 分' },
   ],
   kpis: [
-    { value: '3.82 / 4.00', label: '累计 GPA', detail: '2025–2026 学年 3.89' },
-    { value: '5 / 284', label: '专业排名（前 1.8%）', detail: '大二绩点与综测双第 1' },
-    { value: '1 篇独立在研', label: '视觉触觉 ACT 纠错论文', detail: '掉落重训 4/20 → 15/20' },
-    { value: '2 国一 · 2 国二', label: '多项国赛/省一核心奖项', detail: '省赛第一 → 国赛一等奖' },
+    { value: '3.82 / 4.00', label: '累计 GPA', detail: '24–25 学年 3.96 · 25–26 学年 3.89' },
+    { value: '5 / 284', label: '专业排名（前 1.8%）', detail: '24–25 学年绩点与综测双第 1' },
+    { value: '1 篇独立在研', label: '视觉触觉 ACT 实验论文', detail: '仿真掉落重训 4/20 → 15/20' },
+    { value: '2 国一 · 2 国二', label: '多项国赛/省一奖项', detail: '省赛第一 → AIC 全国第六' },
   ],
   about: {
     summary:
-      '我是于卓凡，江南大学机械工程本科生。2024 年 6 月我由纺织工程转入机械工程，随后在 2024–2025 学年取得专业绩点与综合测评双第一、获国家奖学金，目前累计专业排名 5 / 284（前 1.8%）。',
+      '我是于卓凡，江南大学机械工程本科生。2024 年 6 月由纺织工程转入机械工程，在 2024–2025 学年取得专业绩点 3.96、绩点与综测双第一并获国家奖学金，目前累计专业排名 5 / 284（前 1.8%）。',
     motivation:
-      '从早期 STM32 底盘与电机控制起步，到在 ROS / ROS 2 仿真赛与国家级大创中完成全栈感知、导航、MoveIt 2 抓取和 PCB/固件开发，我深刻体会到经典规则控制在面对非结构化接触异常（如抓空、物体滑落）时的脆弱性。这促使我将科研聚焦于「视觉-触觉多模态感知 + 模仿学习策略改进」，探索如何让机器人自主察觉异常并从恢复轨迹中学会独立纠错。',
+      '本科阶段我做得比较多的是偏动手和系统联调的工作：早期从 STM32 底盘、电机驱动、PCB 设计和 FreeRTOS/micro-ROS 固件起步；之后在 Linux / ROS 2 环境下做过 SLAM 建图导航、视觉三维定位和 MoveIt 2 机械臂抓取；近期也在尝试把柔性触觉传感器和 ACT 模仿学习结合起来，做抓空、掉落异常检测与恢复的仿真及真机实验。',
     trajectory: [
       {
         step: 'T01',
@@ -86,13 +86,13 @@ export const profile = {
       {
         step: 'T05',
         period: '2025.07 – 2025.12',
-        stage: '同一赛题两阶跃升',
+        stage: '同一赛题持续迭代',
         highlight: 'gold',
         title: 'ROS 2 仓储移动操作仿真（省赛 → AIC 国赛）',
-        work: '暑假先完成高校机器人 ROS 2 仿真赛项目，随后沿同一赛题持续迭代参加 AIC，完整打通自然语言指令解析、Nav2 导航、视觉对准与机械臂连续抓放闭环。',
+        work: '暑假先完成 2025 中国高校机器人大赛 ROS 2 仿真赛项目，随后沿同一赛题继续迭代参加 AIC，在 Gazebo / ROS 2 中打通本地 Qwen 指令解析、Nav2 导航、视觉对准与机械臂连续抓放流程。',
         awards: [
-          { text: '2025 暑期 · 高校机器人 ROS 2 仿真赛江苏省第一名', style: 'accent' },
-          { text: '2025.12 · 第七届 AIC 大模型技术创新赛全国总决赛一等奖', style: 'gold' },
+          { text: '2025 暑期 · 2025 中国高校机器人大赛 ROS 2 仿真赛江苏省第一名', style: 'accent' },
+          { text: '2025.12 · 第七届 AIC 大模型技术创新赛全国总决赛一等奖（全国第六名）', style: 'gold' },
         ],
         refCode: 'SYS-03',
         refHref: '/projects/warehouse/',
@@ -100,10 +100,10 @@ export const profile = {
       {
         step: 'T06',
         period: '2025.10 – 2026.07',
-        stage: '全栈真机落地',
+        stage: '软硬件真机联调',
         highlight: 'gold',
         title: '辣椒采摘机器人（国家级大创负责人）',
-        work: '独立完成 ESP32-S3 底盘 PCB 与 FreeRTOS/micro-ROS 固件、自建果体/果柄数据集与 RGB-D 三维定位、MoveIt 2 抓放、EKF/RTAB-Map 建图导航及户外 ACT 抓取。',
+        work: '负责除机械结构外的主要软硬件开发：ESP32-S3 底盘 PCB 与 FreeRTOS/micro-ROS 固件、自建果体/果柄数据集与 RGB-D 三维定位、MoveIt 2 抓放、EKF/RTAB-Map 建图导航及户外 ACT 抓取。',
         awards: [
           { text: '2026.05 · 第七届“村田杯”创新大赛新锐启航奖', style: 'emerald' },
           { text: '2026.07 · 第 28 届中国机器人及人工智能大赛国三', style: 'default' },
@@ -137,22 +137,22 @@ export const profile = {
   },
   researchQuestions: [
     {
-      index: 'Q.01',
+      index: 'P.01',
       en: 'Contact Anomaly Detection',
-      title: '无人工阶段划分的触觉异常感知',
-      desc: '仅使用正常示范训练独立触觉预测器，在执行中滚动生成预期接触概率；通过预测与实测的因果偏离实时触发抓空与掉落报警，避免脆弱的人工阈值与阶段硬编码。',
+      title: '用正常示范训练触觉预测器，检测抓空与掉落异常',
+      desc: '仅使用正常示范轨迹训练独立的触觉接触预测器，在策略执行中滚动输出预期接触概率，并与实测触觉对齐对比；根据预测与实测的偏离触发抓空、掉落报警，减少对人工划分阶段和手调阈值的依赖。',
     },
     {
-      index: 'Q.02',
-      en: 'Recovery-Guided Policy Improvement',
-      title: '恢复轨迹能否真正改进独立模仿策略？',
-      desc: '将首次报警后的规则恢复动作与异常前执行前缀保留为完整纠错轨迹，在等总训练预算下重训 ACT，并在评估时完全关闭监测与接管，严格检验策略本体是否学会独立重抓。',
+      index: 'P.02',
+      en: 'Recovery Data Retraining',
+      title: '收集规则恢复轨迹，验证重训后 ACT 能否独立重抓',
+      desc: '首次报警后由仿真规则控制器接管完成重抓与插入，将含异常前缀的完整恢复轨迹纳入训练池；在相同总训练预算下重训 ACT，并在评估时关闭监测与接管，测试策略本体是否能独立完成重抓。',
     },
     {
-      index: 'Q.03',
-      en: 'Full-Stack Physical Deployment',
-      title: '从底层硬件到高层策略的真机闭环',
-      desc: '将低成本柔性触觉阵列、双相机标定定位、ESP32/micro-ROS 底层通信与 MoveIt 2 规划整合在同一套可控的物理机器人工作台上，缩短仿真算法到真机部署的鸿沟。',
+      index: 'P.03',
+      en: 'Real Workbench Integration',
+      title: '搭建 VX300s 双相机与 12×32 触觉真机台架',
+      desc: '在真实平台上整合 12×32 柔性触觉阵列、D455/C922 双相机标定定位与 ROS 2 / MoveIt 2 抓取流程。目前已完成基础规则抓放与触觉信号实时读取验证，真机异常检测与恢复闭环正在继续测试中。',
     },
   ],
   featuredPaper: {
@@ -236,31 +236,9 @@ export const profile = {
   capabilityMatrix: [
     {
       id: 'CAP-01',
-      domain: '机器人学习与多模态策略',
-      en: 'Robot Learning & Multimodal Policy',
-      skills: ['PyTorch', 'ACT 动作分块策略', 'Fusion16 视觉-触觉交叉注意力', '时序接触预测与异常检测', '等预算对照实验与独立评估'],
-      evidence: [
-        { code: 'SYS-01', label: '触觉预测 ACT 纠错论文', href: '/research/tactile-recovery/' },
-        { code: 'SYS-02', label: '户外 ACT 采摘抓取', href: '/projects/pepper-robot/' },
-      ],
-    },
-    {
-      id: 'CAP-02',
-      domain: '机器人软件、运动规划与仿真',
-      en: 'Robotics Software, Planning & Sim',
-      skills: ['ROS 2 Humble', 'MoveIt 2 轨迹规划', 'ros2_control 硬件接口', 'Nav2 (AMCL / A* / MPPI)', 'RTAB-Map / ORB-SLAM3', 'Gazebo / MuJoCo 仿真'],
-      evidence: [
-        { code: 'SYS-01', label: 'VX300s 真机与仿真', href: '/research/tactile-recovery/' },
-        { code: 'SYS-02', label: '辣椒采摘机器人', href: '/projects/pepper-robot/' },
-        { code: 'SYS-03', label: 'ROS 2 仓储移动操作', href: '/projects/warehouse/' },
-        { code: 'EXP-04', label: '大葱农机 ORB-SLAM3', href: '#supporting' },
-      ],
-    },
-    {
-      id: 'CAP-03',
-      domain: '嵌入式底层、通信与硬件设计',
-      en: 'Embedded Systems, Control & PCB',
-      skills: ['ESP32-S3 / STM32 (C/C++)', 'FreeRTOS 多任务调度', '串口 micro-ROS 通信', 'PCNT 编码器与四轮 PID', '步进 / TB6612 / GPS', '底盘 PCB 原理图与布板'],
+      domain: '嵌入式底层、硬件与固件开发',
+      en: 'Embedded Systems, Firmware & PCB',
+      skills: ['STM32 / ESP32-S3 (C/C++)', 'FreeRTOS 多任务与外设驱动', '串口 micro-ROS 通信', 'PCNT 编码器与四轮 PID', '步进 / TB6612 / GPS 接入', '底盘 PCB 原理图与布板'],
       evidence: [
         { code: 'SYS-02', label: 'ESP32-S3 底盘板与固件', href: '/projects/pepper-robot/' },
         { code: 'EXP-01', label: 'FlexiTac 触觉读出固件', href: '#supporting' },
@@ -268,14 +246,36 @@ export const profile = {
       ],
     },
     {
-      id: 'CAP-04',
-      domain: '机器视觉与大模型工具链',
-      en: 'Perception & LLM Agent Tooling',
-      skills: ['自建 YOLO 数据集与检测', 'RealSense RGB-D 三维反投影', 'Tag 双目工作台定位', 'OpenCV HSV + PID 视觉伺服', 'llama.cpp / Qwen 本地结构化部署'],
+      id: 'CAP-02',
+      domain: 'Linux / ROS 2 与机器人系统开发',
+      en: 'Linux, ROS 2, Planning & SLAM',
+      skills: ['Linux / Ubuntu 开发环境', 'ROS 2 Humble 节点与通信', 'MoveIt 2 轨迹规划', 'ros2_control 硬件接口', 'Nav2 (AMCL / A* / MPPI)', 'RTAB-Map / ORB-SLAM3 / Gazebo'],
+      evidence: [
+        { code: 'SYS-01', label: 'VX300s 真机工作台', href: '/research/tactile-recovery/' },
+        { code: 'SYS-02', label: '辣椒采摘机器人', href: '/projects/pepper-robot/' },
+        { code: 'SYS-03', label: 'ROS 2 仓储仿真系统', href: '/projects/warehouse/' },
+        { code: 'EXP-04', label: '大葱农机 ORB-SLAM3', href: '#supporting' },
+      ],
+    },
+    {
+      id: 'CAP-03',
+      domain: '机器视觉、标定与工具链集成',
+      en: 'Vision, Calibration & Local LLM Tooling',
+      skills: ['自建 YOLO 数据集与推理部署', 'RealSense RGB-D 三维坐标解算', 'AprilTag 双相机标定定位', 'OpenCV HSV + PID 视觉对准', 'llama.cpp / 本地 Qwen 接口调用'],
       evidence: [
         { code: 'SYS-01', label: '双相机 Tag 定位', href: '/research/tactile-recovery/' },
         { code: 'SYS-02', label: 'RGB-D 果体/果柄 3D 定位', href: '/projects/pepper-robot/' },
-        { code: 'SYS-03', label: 'Qwen 任务调度与视觉对准', href: '/projects/warehouse/' },
+        { code: 'SYS-03', label: 'Qwen 指令解析与视觉对准', href: '/projects/warehouse/' },
+      ],
+    },
+    {
+      id: 'CAP-04',
+      domain: '模仿学习与触觉实验（近期探索）',
+      en: 'Imitation Learning & Tactile Experiments',
+      skills: ['PyTorch 模型训练与评估', 'ACT 动作分块策略实践', 'Fusion16 视觉-触觉融合实验', '接触预测与异常检测对照', 'MuJoCo 单臂插入仿真'],
+      evidence: [
+        { code: 'SYS-01', label: '触觉预测 ACT 实验论文', href: '/research/tactile-recovery/' },
+        { code: 'SYS-02', label: '户外 ACT 采摘尝试', href: '/projects/pepper-robot/' },
       ],
     },
   ],
@@ -288,7 +288,7 @@ export const profile = {
     metrics: [
       { label: '累计 GPA', value: '3.82 / 4.00' },
       { label: '累计专业排名', value: '5 / 284（前 1.8%）' },
-      { label: '2024–2025 学年', value: '绩点第 1 · 综测第 1' },
+      { label: '2024–2025 学年', value: 'GPA 3.96 · 绩点第 1 · 综测第 1' },
       { label: '2025–2026 学年', value: 'GPA 3.89 · 绩点 4/286 · 综测第 2' },
     ],
     courses: [
@@ -312,7 +312,7 @@ export const profile = {
   },
   awards: [
     {
-      level: '全国总决赛一等奖',
+      level: '全国总决赛一等奖（全国第六）',
       tier: 'gold',
       title: '第七届全球校园人工智能算法精英大赛（大模型技术创新赛）',
       role: '队长（沿 ROS 2 仿真赛题持续迭代）',
@@ -368,7 +368,7 @@ export const profile = {
     {
       level: '江苏省第一名（仅设省赛）',
       tier: 'silver',
-      title: '高校机器人 ROS 2 仿真赛（同赛题前期版本）',
+      title: '2025 中国高校机器人大赛 ROS 2 仿真赛（同赛题前期版本）',
       role: '队长',
       year: '2025 暑期',
       refCode: 'SYS-03',
