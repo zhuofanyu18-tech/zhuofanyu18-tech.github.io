@@ -7,104 +7,91 @@ role: 队长 · 省赛第一 → AIC 全国一等奖
 period: 2025.07 – 2025.12
 platform: Gazebo / ROS 2 / Nav2 / Foxglove
 status: 省赛第一 · 国赛一等奖
-summary: 我从 2025 年 3 月开始系统学习 ROS 2，暑假参加中国高校机器人大赛 ROS 2 仿真赛，随后在同一套系统上迭代参加 AIC 国赛。我主要负责设计各个节点之间的通信和逐件搬运流程，让导航、视觉对准和机械臂抓放按完成回执顺序执行。Qwen 只负责把文字指令解析成货物颜色、数量和目标库区。
+summary: 我主要负责 ROS 2 节点通信和逐件搬运流程。AIC 版本用 llama.cpp 在本地运行 0.5B 的 Qwen2.5-Coder，通过提示词约定输出格式。指令节点把模型回复发给任务管理节点，由它解析并逐件派发。导航沿用开源 Nav2，我们根据小车转弯和走窄道时的表现调参，抓取前用 OpenCV 和分段 PID 做视觉对准。
 result: 同一赛题连续获 2025 暑期中国高校机器人大赛 ROS 2 仿真赛江苏省第一名与 2025.12 第七届 AIC 全国总决赛一等奖（全国第六名）。
 cover: /media/aic-warehouse.webp
 coverAlt: Gazebo、RViz2 导航地图与 Foxglove 自然语言指令交互同屏高清运行视图
 pipeline:
-  - 文字指令解析为任务参数
-  - ROS 2 调度节点逐件派发
+  - 本地 Qwen 解析文字指令
+  - 任务管理节点解析 JSON、逐件派发
   - Nav2 导航到抓取点
-  - 视觉对准与机械臂抓取
+  - 分段 PID 对准后抓取
   - 送往目标库区并放置
   - 回传完成状态并派发下一件
 stack:
   - ROS 2
-  - Nav2 (AMCL / A* / MPPI)
-  - OpenCV HSV + MRAC PID
+  - Nav2 / MPPI 参数调试
+  - OpenCV HSV / 分段 PID
   - Gazebo & LinkAttacher
   - Foxglove
-  - llama.cpp / Qwen2.5-Coder（文字指令解析）
+  - llama.cpp / Qwen2.5-Coder 0.5B
 repos: []
-demoHeading: Gazebo 端到端双任务并排完整演示
+demoHeading: Gazebo 搬运演示
 demos:
   - file: /media/aic/demo-1.mp4
     poster: /media/aic/demo-1.webp
     title: 完整搬运演示 1（4 红 → C 仓，1 蓝 → B 仓）
-    caption: 4:40 全流程实录：从自然语言 JSON 解析、动态避障导航、双阶段视觉对准到 5 件货物连续抓放与计数回报。
+    caption: 4:40 仿真录屏，展示指令录入、5 件货物逐件搬运和完成计数。
   - file: /media/aic/demo-2.mp4
     poster: /media/aic/demo-2.webp
     title: 完整搬运演示 2（不同指令组合与目的仓分配）
-    caption: 4:54 独立任务测试：验证多组合自然语言指令下的跨仓位调度、Nav2 路径重规划与稳定完成闭环。
+    caption: 4:54 仿真录屏，使用另一组指令，展示货物在不同库区的投放过程。
 ---
 
 ## 01 ROS 2 节点通信与搬运流程
 
-作为队长，我主要负责把导航、视觉对准、机械臂抓取和库区放置接成一套能连续搬运的系统。我给各阶段定义了 ROS 2 话题和完成回执，并通过 Nav2 Action 发送导航目标、接收导航结果。调度节点把批量指令拆成单件任务，通过 `/nav_catch` 派发。货物放下后，放置节点通过 `/status` 回传 `PUBLISH_NEXT`，调度节点收到回执后更新搬运计数，再派发下一件。
+我从 2025 年 3 月开始系统学习 ROS 2，暑假参加中国高校机器人大赛 ROS 2 仿真赛，随后用同一套搬运系统继续参加 AIC。作为队长，我主要负责节点之间传什么数据、每一步由谁触发，以及一件货物放好后怎么接着搬下一件。
 
-AIC 版本里的 Qwen 只处理文字，把操作员的指令转成包含货物颜色、数量和目标库区的 JSON。相机图像由 OpenCV 节点处理，底盘和机械臂动作由导航、视觉控制和轨迹执行节点生成。
+**指令节点 `LLama_chat.py`** 订阅 `/chat`，把操作员输入的文字发送给用 `llama.cpp` 本地部署的 `Qwen2.5-Coder-0.5B-Instruct`。我们在提示词里写清 JSON 格式并给出示例，让模型返回货物颜色 `color`、数量 `num` 和目标库区 `to`。节点整理回复后发布到 `/llama_command`。这一环节只处理文字，视觉对准、导航和抓放都由各自的 ROS 2 节点执行。
+
+**任务管理节点 `Command_parse.py`** 订阅 `/llama_command`，解析 JSON、检查必需字段，按数量把每条指令拆成单件任务，再通过 `/nav_catch` 派发。放置节点通过 `/status` 送回 `PUBLISH_NEXT` 后，任务管理节点更新已完成件数，再派发下一件。
 
 <figure class="arch-diagram">
   <div class="arch-diagram-stage">
     <img src="/media/aic/flow-architecture.svg" alt="整体方案多节点流程控制图" loading="lazy" data-lightbox />
   </div>
   <figcaption>
-    <strong>FIG. 03-1 · 整体方案多节点流程控制图（重构自技术文档图 1 &amp; 图 3）</strong>
-    <span>完整闭环覆盖 /chat → /llama_command → /nav_catch → /catchid → /grab_command → /catchgoal → /putdownid → /status（点击放大）</span>
+    <strong>FIG. 03-1 · ROS 2 节点与搬运流程</strong>
+    <span>从文字指令到逐件搬运。放置完成后，任务管理节点收到回执并派发下一件。</span>
   </figcaption>
 </figure>
 
-## 02 本人主导实现的 9 个核心 ROS 2 节点
+## 02 搬运各阶段的节点分工
 
 | 节点脚本 | 核心职责 | 关键 ROS 2 话题 / 服务与技术细节 |
 |---|---|---|
-| `Initial_pose.py` | 机器人初始位姿自动标定 | 启动延迟 2.0s 自动发布 `/initialpose`，确保 AMCL 粒子滤波快速收敛 |
-| `LLama_chat.py` | 本地轻量化大模型指令解析 | 基于 `llama.cpp` 本地部署量化 `Qwen2.5-Coder-0.5B-Instruct`（8081 端口），通过严格提示词模板将自然语言映射为单行 JSON（`color`/`num`/`to`） |
-| `Command_parse.py` | 任务调度中心与队列管理 | 订阅 `/llama_command` 与 `/status`，以队列逐件派发至 `/nav_catch`；收到 `PUBLISH_NEXT` 后递增 `/catch_count_pub` 计数并同步至 Foxglove |
-| `Block_navigation.py` | 方块抓取点与库区自主导航 | 封装 Nav2 Action 客户端，基于 TF 查询当前位姿并自动计算 **0.7 m 安全接近距离**，依次完成抓取点与 A/B/C 库区导航 |
-| `ColorTracking.py` | 单目 HSV 视觉粗定位 | 构建红/蓝双区间 HSV 掩膜 + 形态学开闭运算去噪，筛选最大目标轮廓中心，以 **自适应 PID + MRAC 模型参考修正** 控制底盘接近 |
-| `ColorTracking_plus.py` | 50Hz 双通道解耦 PID 精对准 | 维护 `waiting → arm_initializing → tracking → catching` 状态机，用独立角度 PID 与距离 PID 解耦对齐图像中心，达标后触发 `/grab_command` |
-| `Link_putup.py` | 机械臂 6 关节抓取与抬起 | 经 `FollowJointTrajectory` 执行 6 阶段抓取/抬起轨迹，调用 `/ATTACHLINK` 完成仿真物体附着并发布 `/catchgoal` |
-| `Link_putdown.py` | 机械臂放置与任务完成回执 | 下放至库区位姿后调用 `/DETACHLINK` 释放货物并归零，发布 `/status = PUBLISH_NEXT` 驱动下一件任务 |
-| `Entity_move.py` | 仓储动态障碍物仿真 | 每 0.1s 调用 Gazebo `SetEntityState` 驱动两个圆柱体沿线性往返轨迹移动（0.1 m/s），模拟动态仓储避障挑战 |
+| `Block_navigation.py` | 导航至抓取点和目标库区 | 用 Nav2 的 `NavigateToPose` Action 发送目标点。到达抓取点后发布 `/catchid`，到达库区后发布 `/putdownid`。 |
+| `ColorTracking.py` | 粗对准 | 用 OpenCV 的 HSV 阈值找出红色或蓝色目标，根据目标在图像中的偏差用分段 PID 控制底盘接近。 |
+| `ColorTracking_plus.py` | 近距离对准 | 分开计算转向和前后移动的 PID 输出，目标进入设定区域后发布 `/grab_command`。 |
+| `Link_putup.py` | 抓取并抬起 | 发送机械臂关节轨迹，用 Gazebo 的 `LinkAttacher` 挂接货物，再发布 `/catchgoal` 触发库区导航。 |
+| `Link_putdown.py` | 放置并回传状态 | 机械臂到放置位后在 Gazebo 中释放货物，归位后通过 `/status` 回传 `PUBLISH_NEXT`。 |
 
-## 03 核心算法调优：自适应 PID + MRAC 与 Nav2 导航栈
+## 03 视觉对准与 Nav2 调参
 
-### 双阶段视觉伺服与模型参考自适应（MRAC）修正
-在 `ColorTracking.py` 中，根据最近 5 次历史误差统计特征动态调整 `Kp / Ki / Kd`，并引入理想二阶系统参考模型修正量 `MRAC = 0.1 × (-2ζωₙ·u_prev - ωₙ²·error)`（大误差 `|e|>50` 取 `ωₙ=3.6, ζ=0.5` 快速收敛；小误差 `|e|<10` 取 `ωₙ=1.8, ζ=1.0` 临界阻尼防震荡），随后交由 `ColorTracking_plus.py` 的 **50Hz 角度/距离双通道解耦 PID** 完成最终对准。
+### 分段 PID 视觉对准
 
-<figure class="arch-diagram">
-  <div class="arch-diagram-stage">
-    <img src="/media/aic/flow-mrac-pid.svg" alt="视觉伺服自适应 PID 与 MRAC 模型参考控制框图" loading="lazy" data-lightbox />
-  </div>
-  <figcaption>
-    <strong>FIG. 03-2 · 视觉伺服自适应 PID + MRAC 控制架构图（重构自技术文档图 2）</strong>
-    <span>双通道 50Hz 解耦控制：角度 PID (P=0.03, I=0.001, D=0.01) + 距离 PID (P=0.002, I=0.0001, D=0.001)（点击放大）</span>
-  </figcaption>
-</figure>
+用 HSV 阈值找到目标轮廓后，我们用目标中心和图像中心的像素偏差控制小车。粗对准时，根据近期误差的大小和波动分段调整 PID 参数，根据当前误差大小对输出做经验修正，再限制线速度和角速度。目标进入粗对准区域后，切到近距离对准节点，用两组固定参数的 PID 分别修正左右偏差和前后位置。对准以后再触发机械臂抓取。
 
-### Nav2 导航栈与 MPPI 参数配置摘要
+### 开源 Nav2 配置与调参
 
-| 模块 / 参数 | 配置方案 | 工程优化目的 |
-|---|---|---|
-| **AMCL 粒子滤波** | 增大粒子数、减小 `σ_hit`、降低更新阈值 | 增强激光观测权重修正，抑制小幅移动定位漂移 |
-| **全局规划 & 代价地图** | NavFn `A*` 启发式搜索；扩大局部膨胀半径与全局射线追踪距离 | 更早感知动态障碍物点云，减少未知区导致的频繁减速 |
-| **MPPI 局部控制器** | `vx_max = 1.0 m/s`, `wz_max = 0.6 rad/s`, `ax_max = 1.8 m/s²`, `az_max = 1.0 rad/s²` | 联合调优 critics 代价权重，兼顾复杂通道避障平稳性与搬运效率 |
+我们沿用 Nav2 的 AMCL 定位、NavFn 全局规划和 MPPI 局部控制。在 Gazebo 里，初期小车转向比较急，有些膨胀范围和路径跟随权重的组合会让小车经过窄通道时反复左右修正。调试时，我们在同一张仓储地图上反复跑搬运路线，对照代价地图、规划路径和小车的转向表现调整参数。
 
-## 04 全系统运行过程实拍（Gazebo + RViz2 + Foxglove）
+对照原始配置 `originbot_nav2.yaml`，仿真启动默认加载的 `my_bot_test.yaml` 把 MPPI 的前进速度上限由 0.6 调到 1.0 m/s，把转向角速度上限由 1.5 调到 0.6 rad/s，并同步调整速度平滑器。全局代价地图的膨胀半径从 0.6 调到 0.7 m，局部代价地图使用 0.5 m，同时把 MPPI 的路径对齐权重从 14 调到 8。我们用这些设置兼顾直道上的搬运速度和转弯时的平顺性。
+
+## 04 仿真运行截图（Gazebo、RViz2、Foxglove）
 
 <div class="engineering-figures three-fig">
   <figure class="body-figure dark-plate">
     <img src="/media/aic/aic-stage-cmd.webp" alt="Foxglove 发送自然语言指令并解析出红蓝货物搬运 JSON 队列，Nav2 启动路径规划" loading="lazy" data-lightbox />
-    <figcaption><strong>FIG. 03-3 · 自然语言解析与导航启动</strong><span>输入“抓取 4 个红色到 C 区，抓取 1 个蓝色到 B 区”，实时生成 JSON 队列并下发首个目标点</span></figcaption>
+    <figcaption><strong>FIG. 03-2 · 指令输入与导航启动</strong><span>输入“抓取 4 个红色到 C 区，抓取 1 个蓝色到 B 区”，任务管理节点解析模型的 JSON 回复并下发第一件任务。</span></figcaption>
   </figure>
   <figure class="body-figure dark-plate">
-    <img src="/media/aic/aic-stage-grasp.webp" alt="视觉精准对准红色方块并完成机械臂抓取，Foxglove 同步显示抓取完成与 C 仓库状态" loading="lazy" data-lightbox />
-    <figcaption><strong>FIG. 03-4 · 视觉对准与红色货物抓取</strong><span>右上相机窗口实时框选目标并完成对准抓取，状态面板同步切换为“返回仓库 → C 仓库”</span></figcaption>
+    <img src="/media/aic/aic-stage-grasp.webp" alt="仿真画面展示红色方块抓取，Foxglove 显示返回 C 仓库" loading="lazy" data-lightbox />
+    <figcaption><strong>FIG. 03-3 · 红色货物对准与抓取</strong><span>右上角相机窗口显示目标检测框，状态面板显示小车接下来将前往 C 仓库。</span></figcaption>
   </figure>
   <figure class="body-figure dark-plate">
     <img src="/media/aic/aic-stage-blue.webp" alt="完成四件红色货物后自动衔接蓝色货物抓取并送往 B 仓库，计数实时递增" loading="lazy" data-lightbox />
-    <figcaption><strong>FIG. 03-5 · 跨仓连续调度（B 仓库任务）</strong><span>基于 PUBLISH_NEXT 回执无缝衔接蓝色货物抓取与 B 仓搬运，全流程无需人工干预</span></figcaption>
+    <figcaption><strong>FIG. 03-4 · 切换到 B 仓库任务</strong><span>红色货物搬完后，任务管理节点派发蓝色货物的抓取与搬运任务。</span></figcaption>
   </figure>
 </div>
 

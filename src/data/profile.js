@@ -261,7 +261,7 @@ export const profile = {
       id: 'CAP-03',
       domain: '机器视觉、标定与定位',
       en: 'Computer Vision, Calibration & Localization',
-      skills: ['自建 YOLO 数据集与推理部署', 'RealSense RGB-D 三维坐标解算', 'AprilTag 双相机标定定位', 'OpenCV HSV + PID 视觉对准'],
+      skills: ['自建 YOLO 数据集与推理部署', 'RealSense RGB-D 三维坐标解算', 'AprilTag 双相机标定定位', 'OpenCV HSV 与分段 PID 对准'],
       evidence: [
         { code: 'SYS-01', label: '双相机 Tag 定位', href: '/research/tactile-recovery/' },
         { code: 'SYS-02', label: 'RGB-D 果体/果柄 3D 定位', href: '/projects/pepper-robot/' },
